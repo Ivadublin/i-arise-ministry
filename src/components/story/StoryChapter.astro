@@ -15,14 +15,15 @@ interface Props {
   title: string;
   height?: number; // in viewport heights
   compact?: boolean; // tighter layout on phones for chapters with long text (desktop unchanged)
+  compactScene?: string; // phone scene height class when compact, e.g. 'h-[22svh]'
 }
-const { id, bg, tone = 'dark', side = 'left', number, eyebrow, title, height = 170, compact = false } = Astro.props;
+const { id, bg, tone = 'dark', side = 'left', number, eyebrow, title, height = 170, compact = false, compactScene = 'h-[15svh]' } = Astro.props;
 const dark = tone === 'dark';
 ---
 <section id={id} class="chapter relative" style={`height:${height}svh`} data-chapter data-bg={bg} aria-labelledby={`${id}-title`}>
   <div class="sticky top-0 flex h-[100svh] items-center overflow-hidden">
     <div class:list={['container-page grid w-full items-center md:grid-cols-2 md:gap-16', compact ? 'gap-3' : 'gap-6', dark ? 'text-ivory on-dark' : 'text-midnight']}>
-      <div class:list={['scene relative mx-auto w-full max-w-[34rem] md:h-[62svh]', compact ? 'h-[15svh]' : 'h-[28svh]', side === 'right' && 'md:order-2']} aria-hidden="true">
+      <div class:list={['scene relative mx-auto w-full max-w-[34rem] md:h-[62svh]', compact ? compactScene : 'h-[28svh]', side === 'right' && 'md:order-2']} aria-hidden="true">
         <slot name="scene" />
       </div>
       <div class="story-text text-center md:text-left">
