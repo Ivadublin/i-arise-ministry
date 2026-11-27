@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/alegreya';
+@import '@fontsource-variable/alegreya/wght-italic.css';
+@import '@fontsource/alegreya-sans/400.css';
+@import '@fontsource/alegreya-sans/400-italic.css';
+@import '@fontsource/alegreya-sans/500.css';
+@import '@fontsource/alegreya-sans/700.css';
+
+/*
+ * Brand tokens. The single place to change colours and fonts.
+ *
+ * Contrast notes (checked against WCAG 2.2 AA):
+ *  - restoration (#CB5B59) is 3.6:1 on ivory. Use it for large display type,
+ *    rules and illustration only. For text and buttons use restoration-deep.
+ *  - coral (#E1806F) is decorative only on light backgrounds.
+ *  - gold (#D9AD65) is fine as text on midnight (6.8:1), not on ivory.
+ */
+@theme {
+  /* Confirmed palette */
+  --color-restoration: #cb5b59;
+  --color-coral: #e1806f;
+  --color-contemplative: #2c4681;
+
+  /* Supporting palette (proposed) */
+  --color-ivory: #f8f1e8;
+  --color-gold: #d9ad65;
+  --color-sage: #426668;
+  --color-midnight: #202b44;
+
+  /* Accessible working shades derived from the palette */
+  --color-restoration-deep: #a8403f; /* 5.4:1 on ivory, 6.0:1 under white text */
+  --color-gold-deep: #8a6420; /* 4.8:1 on ivory */
+  --color-ink: #2a2522; /* body text, 13.5:1 on ivory */
+  --color-ink-soft: #5b524c;
+  --color-parchment: #efe4d4;
+
+  /* Alegreya: a calligraphic book face with a pen-drawn feel, made for
+     literature. Pairs with its own sans for body text. Both open-source. */
+  --font-display: 'Alegreya Variable', 'Alegreya', Georgia, serif;
+  --font-sans: 'Alegreya Sans', 'Gill Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 450;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold); color: var(--color-midnight); }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-gold); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-page { padding-inline: 2rem; } }
+  .measure { max-width: 38rem; }
+
+  /* Small lead-in above headings: an italic serif note, not shouty caps. */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.25rem;
+    font-weight: 450;
+    line-height: 1.3;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.75rem 1.5rem;
+    font-weight: 500; font-size: 1.05rem; letter-spacing: 0;
+    border-radius: 999px; border: 1.5px solid transparent;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--color-restoration-deep); color: #fff; }
+  .btn-primary:hover { background: #8f3534; }
+  .btn-light { background: var(--color-ivory); color: var(--color-midnight); }
+  .btn-light:hover { background: #fff; }
+  .btn-ghost-light { border-color: rgb(248 241 232 / .55); color: var(--color-ivory); }
+  .btn-ghost-light:hover { border-color: var(--color-ivory); background: rgb(248 241 232 / .08); }
+  .btn-ghost { border-color: var(--color-contemplative); color: var(--color-contemplative); }
+  .btn-ghost:hover { background: var(--color-contemplative); color: #fff; }
+
+  /* Outlined, small capitals: used sparingly for the journey buttons */
+  .btn-caps {
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 3.25rem; padding: 0.85rem 1.4rem; border: 1px solid currentColor; border-radius: 2px;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.3;
+    text-decoration: none; transition: background-color .25s ease, color .25s ease;
+  }
+  .on-dark .btn-caps { border-color: rgb(248 241 232 / .7); }
+  .on-dark .btn-caps:hover { background: var(--color-ivory); color: var(--color-midnight); }
+  .btn-caps:hover { background: var(--color-midnight); color: var(--color-ivory); }
+
+  .link {
+    color: var(--color-restoration-deep);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+  }
+  .link:hover { text-decoration-thickness: 2px; }
+
+  /* Long-form reading text on inner pages */
+  .prose-page { color: var(--color-ink-soft); font-size: 1.2rem; }
+  .prose-page > * + * { margin-top: 1.1em; }
+  .prose-page h2 { color: var(--color-midnight); font-size: 2.25rem; margin-top: 2.2em; }
+  .prose-page h3 { color: var(--color-midnight); font-size: 1.6rem; margin-top: 1.8em; }
+  .prose-page h2 + *, .prose-page h3 + * { margin-top: 0.6em; }
+  .prose-page a { color: var(--color-restoration-deep); text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose-page ul { list-style: none; padding: 0; }
+  .prose-page ul > li { position: relative; padding-left: 1.4em; }
+  .prose-page ul > li + li { margin-top: 0.5em; }
+  .prose-page ul > li::before { content: ''; position: absolute; left: 0.2em; top: 0.72em; width: 0.45em; height: 1px; background: var(--color-gold-deep); }
+  .prose-page blockquote {
+    border-left: 2px solid var(--color-restoration);
+    padding-left: 1.25rem;
+    font-family: var(--font-display); font-style: italic; font-size: 1.5rem; line-height: 1.4;
+    color: var(--color-midnight);
+  }
+  .prose-page strong { color: var(--color-ink); font-weight: 500; }
+
+  /* Gentle reveal on scroll. Content is always visible without JavaScript
+     or when the visitor prefers reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+    html.js [data-reveal].is-visible { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Homepage story ---------- */
+  .story-bg { transition: background-color 1.1s ease; }
+  /* Shorthands built from the chapter's scroll progress --p (0 to 1). */
+  .chapter { --p: 1; }
+  html.js .chapter { --p: 0; }
+  .story-text {
+    --t: clamp(0, calc((var(--p) - 0.06) * 5), 1);
+    opacity: var(--t);
+    transform: translateY(calc((1 - var(--t)) * 28px));
+  }
+  /* Small looping life inside scenes */
+  @keyframes flicker { 0%,100% { transform: scale(1) rotate(-1deg); } 50% { transform: scale(1.06, .96) rotate(1.5deg); } }
+  @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.09); } 30% { transform: scale(1); } 45% { transform: scale(1.05); } }
+  @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+  @keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  .anim-flicker { animation: flicker 1.6s ease-in-out infinite; transform-origin: 50% 90%; transform-box: fill-box; }
+  img.anim-flicker, img.anim-beat { transform-box: border-box; }
+  .anim-beat { animation: beat 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .anim-twinkle { animation: twinkle 3s ease-in-out infinite; }
+  .anim-glow { animation: glow 4s ease-in-out infinite; }
+  .anim-drift { animation: drift 5s ease-in-out infinite alternate; }
+  @keyframes radiate { 0%,100% { filter: drop-shadow(0 0 2px rgb(233 199 133 / .35)); transform: scale(1); } 50% { filter: drop-shadow(0 0 12px rgb(233 199 133 / .95)); transform: scale(1.05); } }
+  .anim-radiate { animation: radiate 3.2s ease-in-out infinite; transform-origin: center; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-door-zoom] { transform: none !important; }
+    .anim-flicker, .anim-beat, .anim-twinkle, .anim-glow, .anim-drift, .anim-radiate { animation: none; }
+  }
+
+  /* Visible only while site.showPlaceholders is true */
+  .placeholder {
+    border: 1.5px dashed var(--color-gold-deep);
+    background: rgb(217 173 101 / .12);
+    color: var(--color-ink);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .on-dark .placeholder { color: var(--color-ivory); border-color: var(--color-gold); background: rgb(217 173 101 / .14); }
+}

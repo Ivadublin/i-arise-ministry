@@ -1,0 +1,87 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import RetreatList from '../../components/RetreatList.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { contact } from '../../config/site';
+import OfferCard from '../../components/OfferCard.astro';
+import noLove from '../../assets/posters/retreat-no-love.jpg';
+import forgiveness from '../../assets/posters/retreat-forgiveness.jpg';
+
+const talks = [
+  { title: 'Spirituality of Memory. Created in the Image of God: Identity and Healing of Memories', where: 'On the teaching of St John of the Cross. Church of Ireland Theological Institute (CITI), Spirituality programme, January 2026' },
+  { title: 'Seeking a New Vision', where: 'Renewing Our Minds annual conference, a forum on leadership and reconciliation. Tuk, Croatia, August 2025' },
+  { title: 'Restoring our Inner Goodness: Healing of Memories and St John of the Cross', where: 'Given yearly for the Carmelites, at Boars Hill Carmelite Retreat House, Oxford' },
+  { title: 'St John of the Cross: Hope for the Hopeless Places. Healing of Memories and the Places of Conflict', where: 'Teresianum, Rome' },
+  { title: 'Alleluia in Lent. Why we don’t sing it, and the healing that comes from it' },
+  { title: 'Love Your Enemies' },
+  { title: 'St Patrick, a Mirror of God’s Love' },
+  { title: 'Prayer and Poetry' },
+];
+---
+<PageLayout
+  title="Retreats & Speaking"
+  eyebrow="Journey with me"
+  intro="Time set apart to rest, pray and listen. Come as you are."
+>
+  <section aria-labelledby="upcoming">
+    <h2 id="upcoming" class="text-4xl text-midnight">Upcoming retreats</h2>
+    <div class="mt-8"><RetreatList /></div>
+  </section>
+
+  <section class="mt-20" aria-labelledby="offer">
+    <h2 id="offer" class="text-4xl text-midnight">Retreats I offer</h2>
+    <p class="mt-4 max-w-2xl text-lg text-ink-soft">Two day retreats on healing past wounds. They form a two-part series, and each also works on its own.</p>
+    <div class="mt-10 space-y-10">
+      <OfferCard
+        kind="A day retreat · Part 1"
+        title="Where there is no love, put love"
+        subtitle="Healing past wounds through prayer"
+        format="An afternoon retreat"
+        posters={[{ src: noLove, alt: 'Poster for the day retreat Where there is no love, put love: healing past wounds through prayer' }]}
+        quote={{ text: 'Where there is no love, put love, and you will draw out love.', by: 'St John of the Cross' }}
+        subject="Retreat: Where there is no love, put love"
+      >
+        <p>In this retreat we explore ways of bringing healing to some of our painful memories, drawing particularly on the wisdom of St John of the Cross.</p>
+        <p>Step away from busyness into an afternoon of rest, reflection and inner healing.</p>
+      </OfferCard>
+      <OfferCard
+        kind="A day retreat · Part 2"
+        title="Healing past wounds"
+        subtitle="Forgiveness and writing a new story with your life"
+        format="An afternoon retreat"
+        posters={[{ src: forgiveness, alt: 'Poster for the day retreat Healing past wounds: forgiveness and writing a new story with your life' }]}
+        subject="Retreat: Forgiveness and writing a new story with your life"
+      >
+        <p>Forgiveness is not easy for any of us, but as we embark on a journey with it, a new spring may emerge in our own life, and a story, much bigger and more meaningful, opens up.</p>
+        <p>Join us, and give yourself a gift of inner healing.</p>
+      </OfferCard>
+    </div>
+  </section>
+
+  <section class="mt-20 grid gap-12 md:grid-cols-2" aria-label="Retreats and talks">
+    <div class="prose-page">
+      <h2 class="!mt-0">Retreats</h2>
+      <p>Quiet days, weekend retreats and evenings of prayer. Each one has space for silence, a short talk and guided prayer. You never have to share anything you’d rather keep to yourself.</p>
+      <p>I can also lead a retreat for your parish, prayer group or community.</p>
+    </div>
+    <div class="prose-page">
+      <h2 class="!mt-0">Speaking</h2>
+      <p>I speak at parishes, universities and conferences in Ireland and abroad. Talks I have given include:</p>
+      <ul>
+        {talks.map((t) => (
+          <li>
+            <span class="font-display text-lg text-midnight">{t.title}</span>
+            {t.where && <span class="mt-1 block text-base text-ink-soft">{t.where}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Placeholder class="mt-12" label="To confirm with Iva">Which retreat formats she offers now, and any talk topics to add.</Placeholder>
+
+  <section class="mt-16 flex flex-col items-start justify-between gap-6 rounded-3xl bg-parchment p-8 md:flex-row md:items-center md:p-12">
+    <p class="font-display text-3xl text-midnight">Invite me to lead a retreat or speak</p>
+    <a href={`mailto:${contact.email}?subject=Retreat%20or%20talk%20enquiry`} class="btn btn-primary">Email me</a>
+  </section>
+</PageLayout>

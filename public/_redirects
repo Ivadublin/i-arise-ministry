@@ -1,0 +1,12 @@
+# Old addresses from the first draft of the site
+/spirituality /treasures/ 301
+/spirituality/ /treasures/ 301
+/retreats /journey/retreats-speaking/ 301
+/retreats/ /journey/retreats-speaking/ 301
+/contact / 301
+/contact/ / 301
+
+# Writing became Articles (21 Nov 2026)
+/writing /articles/ 301
+/writing/ /articles/ 301
+/writing/* /articles/:splat 301
