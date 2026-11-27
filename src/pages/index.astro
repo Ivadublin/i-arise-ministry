@@ -195,7 +195,7 @@ const companions = [
     </StoryChapter>
 
     <!-- ============ 8. THE KEY ============ -->
-    <StoryChapter id="key" bg="#2c4681" tone="dark" side="left" number="VII" eyebrow="The key" title="The key of forgotten dreams">
+    <StoryChapter id="key" bg="#2c4681" tone="dark" side="left" number="VII" eyebrow="The key" title="The key of forgotten dreams" compact>
       <div slot="scene" class="flex h-full w-full items-center justify-center" style={`opacity:${seg(0, 0.35)}; transform: translateX(calc((1 - ${seg(0, 0.5)}) * 60px)) scale(calc(.8 + ${seg(0, 0.45)} * .2))`}>
         <Emblem3D name="key" size="auto" style="height:100%;max-width:100%" />
       </div>
@@ -237,9 +237,9 @@ const companions = [
     </StoryChapter>
 
     <!-- ============ 10. ARISE ============ -->
-    <StoryChapter id="arise" bg="#efe4d4" tone="light" side="left" number="IX" eyebrow="Arise" title="Their story is your story">
+    <StoryChapter id="arise" bg="#efe4d4" tone="light" side="left" number="IX" eyebrow="Arise" title="Their story is your story" compact>
       <div slot="scene" class="flex h-full w-full items-center justify-center" style={`opacity:${seg(0, 0.4)}; transform: scale(calc(.85 + ${seg(0, 0.5)} * .15))`}>
-        <HeartKey class="w-full" />
+        <HeartKey class="w-full max-md:max-w-[15svh]" />
       </div>
       <p>Come back to yourself, and know that God reigns.</p>
       <p>Arise in Christ. Live your true identity.</p>
