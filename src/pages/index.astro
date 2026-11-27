@@ -205,7 +205,7 @@ const companions = [
 
     <!-- ============ 9. COMPANIONS ============ -->
     <StoryChapter id="companions" bg="#f8f1e8" tone="light" side="right" number="VIII" eyebrow="Companions on the way" title="You don’t walk alone">
-      <div slot="scene" class="grid h-full w-full grid-cols-4 place-items-center gap-2 md:grid-cols-2 md:gap-4">
+      <div slot="scene" class="grid h-full w-full grid-cols-4 content-center items-start justify-items-center gap-2 md:grid-cols-2 md:content-normal md:items-center md:gap-4">
         {companions.map((c, i) => (
           <div class="flex flex-col items-center gap-2 text-center" style={`opacity:${seg(0.05 + i * 0.12, 0.25 + i * 0.12)}; transform: translateY(calc((1 - ${seg(0.05 + i * 0.12, 0.25 + i * 0.12)}) * 20px))`}>
             {c.symbol === 'heart' ? (
