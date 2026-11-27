@@ -1,6 +1,6 @@
 ---
 /**
- * Iva's golden shamrock or key, as a 3D emblem that slowly spins.
+ * Iva's golden shamrock, key, or the flame from her key, as a 3D emblem that slowly spins.
  * Hover: it turns to face you and follows the pointer. Drag: turn it by hand.
  * Click or tap: a full spin with a burst of gold.
  * The artwork is unchanged; depth comes from stacked layers (public/emblems/).
@@ -8,7 +8,7 @@
  * Decorative, so hidden from screen readers.
  */
 interface Props {
-  name: 'shamrock' | 'key';
+  name: 'shamrock' | 'key' | 'flame';
   size?: string; // any CSS width, e.g. '6rem' or '100%'
   sparkles?: boolean;
   shadow?: boolean;
@@ -47,6 +47,7 @@ const { name, size = '100%', sparkles = true, shadow = true, class: className = 
   const CONFIG: Record<string, Cfg> = {
     shamrock: { layers: 12, depth: 0.05, spin: 0.045, tilt: 26, spark: [255, 214, 120] },
     key: { layers: 14, depth: 0.04, spin: 0.038, tilt: 24, spark: [255, 190, 110] },
+    flame: { layers: 12, depth: 0.05, spin: 0.045, tilt: 26, spark: [255, 170, 90] },
   };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   type Inst = { el: HTMLElement; visible: boolean; tick: (now: number, dt: number) => void };

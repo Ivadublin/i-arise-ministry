@@ -8,7 +8,6 @@ import Emblem3D from '../components/Emblem3D.astro';
 import { journeyWays } from '../config/site';
 import doorLeaf from '../assets/story/door-leaf.png';
 import thereseHeart from '../assets/story/therese-heart.png';
-import neriFlame from '../assets/story/neri-flame.png';
 import ivaPortrait from '../assets/people/iva-portrait.jpg';
 
 // Helper: a value that runs from 0 to 1 between two points of the chapter's progress.
@@ -219,7 +218,7 @@ const companions = [
               </div>
             ) : c.symbol === 'fire' ? (
               <div class="grid h-16 w-16 place-items-center rounded-full bg-midnight shadow-xl md:h-28 md:w-28">
-                <Image src={neriFlame} alt="" width={90} densities={[1, 2]} class="anim-flicker h-11 w-auto object-contain md:h-[4.5rem]" />
+                <Emblem3D name="flame" size="100%" sparkles={false} shadow={false} />
               </div>
             ) : (
               <div class="grid h-16 w-16 place-items-center rounded-full bg-midnight shadow-xl md:h-28 md:w-28">
