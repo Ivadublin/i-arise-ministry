@@ -14,14 +14,15 @@ interface Props {
   eyebrow?: string;
   title: string;
   height?: number; // in viewport heights
+  compact?: boolean; // tighter layout on phones for chapters with long text (desktop unchanged)
 }
-const { id, bg, tone = 'dark', side = 'left', number, eyebrow, title, height = 170 } = Astro.props;
+const { id, bg, tone = 'dark', side = 'left', number, eyebrow, title, height = 170, compact = false } = Astro.props;
 const dark = tone === 'dark';
 ---
 <section id={id} class="chapter relative" style={`height:${height}svh`} data-chapter data-bg={bg} aria-labelledby={`${id}-title`}>
   <div class="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-    <div class:list={['container-page grid w-full items-center gap-6 md:grid-cols-2 md:gap-16', dark ? 'text-ivory on-dark' : 'text-midnight']}>
-      <div class:list={['scene relative mx-auto h-[28svh] w-full max-w-[34rem] md:h-[62svh]', side === 'right' && 'md:order-2']} aria-hidden="true">
+    <div class:list={['container-page grid w-full items-center md:grid-cols-2 md:gap-16', compact ? 'gap-3' : 'gap-6', dark ? 'text-ivory on-dark' : 'text-midnight']}>
+      <div class:list={['scene relative mx-auto w-full max-w-[34rem] md:h-[62svh]', compact ? 'h-[15svh]' : 'h-[28svh]', side === 'right' && 'md:order-2']} aria-hidden="true">
         <slot name="scene" />
       </div>
       <div class="story-text text-center md:text-left">
@@ -30,8 +31,8 @@ const dark = tone === 'dark';
             {number && <span class="mr-2 not-italic font-sans text-sm tracking-[0.2em] opacity-80">{number}</span>}{eyebrow}
           </p>
         )}
-        <h2 id={`${id}-title`} class="mt-2 text-[2rem] leading-tight md:mt-3 md:text-6xl">{title}</h2>
-        <div class:list={['mt-4 space-y-3 text-[1.05rem] md:mt-5 md:space-y-4 md:text-xl', dark ? 'text-ivory/85' : 'text-ink-soft']}>
+        <h2 id={`${id}-title`} class:list={['mt-2 leading-tight md:mt-3 md:text-6xl', compact ? 'text-[1.75rem]' : 'text-[2rem]']}>{title}</h2>
+        <div class:list={['space-y-3 md:mt-5 md:space-y-4 md:text-xl', compact ? 'mt-3 text-[0.95rem] leading-snug md:leading-[1.4]' : 'mt-4 text-[1.05rem]', dark ? 'text-ivory/85' : 'text-ink-soft']}>
           <slot />
         </div>
       </div>
