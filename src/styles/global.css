@@ -161,6 +161,12 @@
     opacity: var(--t);
     transform: translateY(calc((1 - var(--t)) * 28px));
   }
+  /* The key turning before the door opens: when the key turns and when the door starts to swing
+     (fractions of the door's scroll). Phones get a slower turn so a swipe doesn't rush past it. */
+  #door { --key-a: 0.01; --key-b: 0.1; --door-a: 0.12; }
+  @media (max-width: 767.98px) {
+    #door { --key-a: 0.01; --key-b: 0.22; --door-a: 0.25; }
+  }
   /* Chapter I's roses: about the size of the snowflakes they grow from (bigger still on phones, below) */
   #thaw .rose-bloom { transform: scale(1.2); transform-box: fill-box; transform-origin: center; }
   /* Phones: chapter I starts rising while the door's light fills the screen, on the dark night
