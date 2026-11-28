@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { site } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BackToTop from '../components/BackToTop.astro';
 
 interface Props {
   title?: string;
@@ -40,7 +41,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
          The token is public; it only tells Cloudflare which site the visits belong to. -->
     <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "54a4f92b34bc43899b41d0dc07d43f16"}'></script>
   </head>
-  <body class="min-h-screen flex flex-col">
+  <body id="top" class="min-h-screen flex flex-col">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-light shadow"
@@ -50,6 +51,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       <slot />
     </main>
     <Footer />
+    <BackToTop />
     <script>
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {

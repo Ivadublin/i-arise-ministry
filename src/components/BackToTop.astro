@@ -1,0 +1,65 @@
+---
+/**
+ * "Back to top": a small round ivory button with a gold arrow, bottom right.
+ * It only appears once the visitor has scrolled well down a page, and fades
+ * away again near the top, so it never sits over a hero or the door story.
+ * Ivory with a gold ring reads on both the dark and the light pages.
+ */
+---
+<a href="#top" class="back-to-top" aria-label="Back to top" title="Back to top" data-back-to-top>
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 11.5 10 6.5l5 5" />
+    <path d="M10 7v8" />
+  </svg>
+</a>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 999px;
+    border: 1.5px solid rgb(217 173 101 / .9);           /* gold */
+    background: rgb(248 241 232 / .88);                   /* ivory */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--color-gold-deep);
+    box-shadow: 0 6px 18px rgb(20 27 45 / .18);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(.5rem);
+    pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease, background-color .2s ease;
+  }
+  .back-to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+  .back-to-top:hover { background: rgb(248 241 232 / 1); color: var(--color-restoration-deep); }
+  .back-to-top:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
+  @media (min-width: 768px) {
+    .back-to-top { right: 1.5rem; bottom: 1.5rem; }
+  }
+  @media print { .back-to-top { display: none; } }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLAnchorElement>('[data-back-to-top]');
+  if (btn) {
+    let shown = false;
+    const update = () => {
+      const show = window.scrollY > window.innerHeight * 1.2;
+      if (show !== shown) { shown = show; btn.classList.toggle('is-shown', show); }
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+      history.replaceState(null, '', location.pathname + location.search);
+    });
+  }
+</script>
