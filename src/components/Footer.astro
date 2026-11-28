@@ -2,6 +2,7 @@
 import { site, mainNav, journeyNav, contact } from '../config/site';
 import KeyMotif from './KeyMotif.astro';
 import Placeholder from './Placeholder.astro';
+import BackToTop from './BackToTop.astro';
 const year = new Date().getFullYear();
 const links = [...mainNav.filter((n) => !n.children), { label: 'Vision', href: '/vision/' }, ...journeyNav, { label: 'Privacy', href: '/privacy/' }];
 ---
@@ -49,8 +50,9 @@ const links = [...mainNav.filter((n) => !n.children), { label: 'Vision', href: '
     </nav>
   </div>
   <div class="border-t border-ivory/15">
-    <div class="container-page py-6 text-sm text-ivory/70">
+    <div class="container-page flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-6 text-sm text-ivory/70">
       <p>© {year} {site.name}. Founded by {site.founder}.</p>
+      <BackToTop />
     </div>
   </div>
 </footer>

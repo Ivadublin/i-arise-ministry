@@ -3,7 +3,6 @@ import '../styles/global.css';
 import { site } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import BackToTop from '../components/BackToTop.astro';
 
 interface Props {
   title?: string;
@@ -51,7 +50,6 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       <slot />
     </main>
     <Footer />
-    <BackToTop />
     <script>
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {
