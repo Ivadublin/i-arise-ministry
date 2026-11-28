@@ -22,8 +22,6 @@ const words = a.blocks.reduce((n, b) => n + ('p' in b ? b.p.split(/\s+/).length 
 const minutes = Math.max(1, Math.round(words / 220));
 const center = a.theme === 'narnia' ? 'snow' : a.theme === 'austen' ? 'rose' : 'both';
 const others = articles.filter((x) => x.slug !== a.slug);
-// The Jane Austen and friendship articles use Iva's own rose photo instead of the drawn rose
-const photoRose = a.theme === 'austen' || a.theme === 'friendship';
 const firstP = a.blocks.findIndex((b) => 'p' in b);
 ---
 <BaseLayout title={a.title} description={a.teaser} headerTone={a.theme === 'austen' ? 'light' : 'dark'}>
@@ -52,7 +50,7 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
           <p class="eyebrow hero-kicker">{a.kicker}</p>
           <h1 class="hero-title mt-3 font-display text-5xl leading-[1.05] md:text-7xl">{a.title}</h1>
           {a.subtitle && <p class="hero-sub mt-4 font-display text-xl italic md:text-2xl">{a.subtitle}</p>}
-          <Flourish center={center} class="mt-6" tone="hero-ink" photo={photoRose} />
+          <Flourish center={center} class="mt-6" tone="hero-ink" />
           <p class="hero-meta mt-4 text-sm tracking-[0.15em] uppercase">By Iva Beranek · {minutes} minute read</p>
         </div>
       </div>
@@ -69,12 +67,12 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
               <p class:list={[i === firstP && 'dropcap']} set:html={b.p} />
             ) : 'quote' in b ? (
               <figure class="letter my-10">
-                <Motif kind={a.theme === 'austen' ? 'rose' : 'star'} size={22} class="letter-mark" photo={photoRose} />
+                <Motif kind={a.theme === 'austen' ? 'rose' : 'star'} size={22} class="letter-mark" />
                 {b.quote.map((q) => <p set:html={q} />)}
                 {b.by && <figcaption>{b.by}</figcaption>}
               </figure>
             ) : (
-              <Flourish center={center} class="my-12" photo={photoRose} />
+              <Flourish center={center} class="my-12" />
             ),
           )}
           <p class="fin" aria-hidden="true">❦</p>
