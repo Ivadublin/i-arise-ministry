@@ -11,7 +11,7 @@ import KeyMotif from '../components/KeyMotif.astro';
  * On phones and tablets the boxes are in one column, ordered by `phone`.
  */
 type Treasure = { slug: string; col: 1 | 2 | 3; phone: number; kind: string; title: string; dates?: string; line: string; paragraphs?: string[]; tone: string };
-const arched = ['healing', 'st-patrick', 'st-therese', 'tolkien'];
+const arched = ['beauty', 'healing', 'st-patrick', 'st-therese', 'tolkien'];
 const treasures: Treasure[] = [
   { slug: 'beauty', col: 1, phone: 1, kind: 'What I treasure', title: 'Beauty', line: 'In nature, in art, in people. Beauty can open a closed heart to God. Admiring beauty is my daily practice. It has helped me in bereavement. And beauty always lifts a heart to God, who is Beauty itself.', tone: 'bg-parchment text-midnight' },
   { slug: 'cs-lewis', col: 1, phone: 9, kind: 'A friend on the page', title: 'C. S. Lewis', dates: '1898 to 1963', line: 'Born in Belfast, a scholar at Oxford. His stories have brought so much meaning and beauty. I visit his grave every time I’m in Oxford. The Chronicles of Narnia are my favourite books. There is something truly touching about his search for joy, and then meeting a woman called Joy, who would later become his wife. He resisted what eventually brought true fulfilment: his conversion to faith, and to love. Thankfully, this resistance didn’t win. Who knows what wonders await us when we, too, don’t allow resistance to the beauty of life to stop us from new discoveries.', tone: 'bg-contemplative text-ivory on-dark' },
