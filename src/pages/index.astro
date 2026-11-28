@@ -77,17 +77,23 @@ const companions = [
     <div slot="scene" class="h-full w-full">
       <svg viewBox="0 0 400 400" class="h-full w-full">
         <defs>
-          <g id="flake" stroke="#7d98b8" stroke-width="3" stroke-linecap="round" fill="none">
-            <path d="M0-30V30M-26-15 26 15M-26 15 26-15M0-30l-7-7M0-30l7-7M0 30l-7 7M0 30l7 7" />
+          <g id="flake" stroke="#7d98b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <!-- a snowflake: six branched arms around a small hexagon -->
+            {[0, 60, 120, 180, 240, 300].map((r) => <path transform={`rotate(${r})`} d="M0-6V-31M0-12l-7.5-6.5M0-12l7.5-6.5M0-20l-6-5.5M0-20l6-5.5M0-27l-3.5-3M0-27l3.5-3" />)}
+            <path d="M0-6 5.2-3 5.2 3 0 6-5.2 3-5.2-3Z" />
           </g>
           <g id="bloom">
-            <!-- a rose, for St Thérèse -->
-            <ellipse cx="-15" cy="15" rx="12" ry="5.5" fill="#6f8f5e" transform="rotate(-35 -15 15)" />
-            <ellipse cx="15" cy="15" rx="12" ry="5.5" fill="#6f8f5e" transform="rotate(35 15 15)" />
-            {[0, 72, 144, 216, 288].map((r) => <ellipse cx="0" cy="-10" rx="11" ry="12" fill="#d9666c" transform={`rotate(${r})`} />)}
-            <circle r="12" fill="#c44a53" />
-            <path d="M-7 1 C-7 -7 7 -8 7 0 C7 6 -3 7 -3 1 C-3 -3 3 -3 3 1" fill="none" stroke="#8f2a33" stroke-width="2" stroke-linecap="round" />
-            <path d="M-11 4 C-9 10 9 11 11 4" fill="none" stroke="#a5373f" stroke-width="1.6" stroke-linecap="round" />
+            <!-- a rose, for St Thérèse: two veined leaves, two rings of cupped petals, a spiral heart -->
+            <path d="M-5 9C-15 6-27 10-32 21C-20 25-9 20-5 9Z" fill="#5f8450" />
+            <path d="M-6 11C-15 13-23 17-30 21" fill="none" stroke="#3f6235" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M5 9C15 6 27 10 32 21C20 25 9 20 5 9Z" fill="#5f8450" />
+            <path d="M6 11C15 13 23 17 30 21" fill="none" stroke="#3f6235" stroke-width="1.2" stroke-linecap="round" />
+            {[0, 72, 144, 216, 288].map((r) => <path transform={`rotate(${r})`} d="M0 0C-13-2-18-17-7.5-21.5C-4.5-22.5-2-21 0-19.5C2-21 4.5-22.5 7.5-21.5C18-17 13-2 0 0Z" fill="#c4434e" stroke="#94283a" stroke-width="1" />)}
+            {[36, 108, 180, 252, 324].map((r) => <path transform={`rotate(${r}) scale(.72)`} d="M0 0C-13-2-18-17-7.5-21.5C-4.5-22.5-2-21 0-19.5C2-21 4.5-22.5 7.5-21.5C18-17 13-2 0 0Z" fill="#d6586a" stroke="#a3303f" stroke-width="1.2" />)}
+            {[0, 72, 144, 216, 288].map((r) => <path transform={`rotate(${r})`} d="M-6-17C-3-19.5 3-19.5 6-17" fill="none" stroke="#f2a3aa" stroke-width="1.3" stroke-linecap="round" opacity=".8" />)}
+            <circle r="8.5" fill="#a92f42" />
+            {[0, 120, 240].map((r) => <path transform={`rotate(${r})`} d="M-8.5 1C-9.5-6-3-10.5 3.5-8.5C-1.5-7-5-3-4.5 2.5Z" fill="#d2525f" stroke="#8c2233" stroke-width=".8" />)}
+            <path d="M-1-1C-1-3.5 2.5-3.5 2.5-.5C2.5 3-3.5 3.5-4-.5C-4.5-5 3-6.5 5-1.5" fill="none" stroke="#6e1525" stroke-width="1.5" stroke-linecap="round" />
           </g>
         </defs>
         {[[90, 90], [300, 70], [200, 190], [80, 290], [320, 300], [210, 340]].map(([x, y], i) => (

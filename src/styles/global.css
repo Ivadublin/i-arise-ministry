@@ -161,11 +161,22 @@
     opacity: var(--t);
     transform: translateY(calc((1 - var(--t)) * 28px));
   }
-  /* Phones: chapter I starts rising while the door's light fills the screen, with its words
-     already in place, so there is no long empty white before it. Desktop is unchanged. */
+  /* Phones: chapter I starts rising while the door's light fills the screen, on the dark night
+     blue, so there is no empty white; the blue then fades to the chapter's pale blue as the words
+     fade in. Desktop is unchanged. */
   @media (max-width: 767.98px) {
-    #thaw { margin-top: -32svh; }
-    #thaw .story-text { opacity: 1; transform: none; }
+    #thaw { margin-top: -32svh; z-index: 0; }
+    /* the dark night blue (soft top edge) under the snowflakes as the chapter rises; as it settles the
+       blue fades into the chapter's pale blue, which covers what is left of the door's light and fades
+       out again at the end of the chapter so the next colour change is as gentle as before */
+    #thaw > .sticky { z-index: 0; }
+    #thaw > .sticky::before, #thaw > .sticky::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    #thaw > .sticky::before { background: #e8eef3; opacity: calc(clamp(0, var(--p) * 7, 1) * clamp(0, (1 - var(--p)) * 10, 1)); }
+    #thaw > .sticky::after {
+      background: #141b2d; opacity: calc(1 - clamp(0, var(--p) * 7, 1));
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10svh);
+      mask-image: linear-gradient(to bottom, transparent, #000 10svh);
+    }
   }
   /* Small looping life inside scenes */
   @keyframes flicker { 0%,100% { transform: scale(1) rotate(-1deg); } 50% { transform: scale(1.06, .96) rotate(1.5deg); } }
