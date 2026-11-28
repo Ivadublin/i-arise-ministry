@@ -161,6 +161,10 @@
     opacity: var(--t);
     transform: translateY(calc((1 - var(--t)) * 28px));
   }
+  /* Phones: the first chapter's words are already there as it rises out of the door's light. */
+  @media (max-width: 767.98px) {
+    #thaw .story-text { opacity: 1; transform: none; }
+  }
   /* Small looping life inside scenes */
   @keyframes flicker { 0%,100% { transform: scale(1) rotate(-1deg); } 50% { transform: scale(1.06, .96) rotate(1.5deg); } }
   @keyframes beat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.09); } 30% { transform: scale(1); } 45% { transform: scale(1.05); } }
