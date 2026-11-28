@@ -163,14 +163,10 @@
   }
   /* The key turning before the door opens: when the key turns and when the door starts to swing
      (fractions of the door's scroll). Phones get a slower turn so a swipe doesn't rush past it. */
-  /* --key-m1 to --key-m2 is the stretch where the key is side-on (80 to 100 degrees of its turn).
-     On desktop it is in proportion; on phones it is passed very quickly, and the key gets a thin edge. */
-  #door { --key-a: 0.01; --key-m1: 0.05; --key-m2: 0.06; --key-b: 0.1; --door-a: 0.12; }
-  #door .key-depth { display: none; }
+  /* --key-m1 to --key-m2 is the quick side-on moment in the middle of the key's turn. */
+  #door { --key-a: 0.01; --key-m1: 0.052; --key-m2: 0.058; --key-b: 0.1; --door-a: 0.12; }
   @media (max-width: 767.98px) {
     #door { --key-a: 0.01; --key-m1: 0.11; --key-m2: 0.115; --key-b: 0.22; --door-a: 0.25; }
-    #door .key-depth { display: block; }
-    #door { --key-face: 1.4px; }
   }
   /* Chapter I's roses: about the size of the snowflakes they grow from (bigger still on phones, below) */
   #thaw .rose-bloom { transform: scale(1.2); transform-box: fill-box; transform-origin: center; }

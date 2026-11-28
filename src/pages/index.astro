@@ -64,13 +64,14 @@ const companions = [
                  It is the clearer key from the Key of forgotten dreams (door-key.png, from public/emblems/key-face.webp), turned and sized to sit where the key is painted, its shaft entering the keyhole. -->
             <div class="pointer-events-none absolute inset-0" style="transform: translateZ(1px)">
               <div class="absolute rounded-full" style={`left:19.5%; top:57.9%; width:70%; aspect-ratio:1; transform: translate(-50%, -50%) scale(calc(.6 + ${seg(0, 0.07)} * .6)); background: radial-gradient(circle, rgb(255 246 214 / .95) 0%, rgb(255 214 130 / .7) 28%, rgb(255 190 110 / 0) 68%); mix-blend-mode: screen; opacity: calc(.35 + .65 * ${seg(0, 0.07)} - ${segv('var(--door-a)', 'calc(var(--door-a) + 0.12)')} * .75)`}></div>
-              <div class="absolute" style="left:7.667%; top:53.809%; width:22.5%; height:9.034%; perspective: 260px">
-                <!-- turning on its shaft; the angle runs in three stretches so phones can pass the edge-on moment quickly -->
-                <div class="absolute inset-0 [transform-style:preserve-3d]" style={`transform-origin: 8.89% 84.35%; transform: rotate3d(.804, -.595, 0, calc(80deg * ${segv('var(--key-a)', 'var(--key-m1)')} + 20deg * ${segv('var(--key-m1)', 'var(--key-m2)')} + 80deg * ${segv('var(--key-m2)', 'var(--key-b)')}))`}>
-                  <!-- phones only: thin plain-gold layers (cut to the key's outline) between a bright front and back, so the key keeps a golden edge when seen side-on -->
-                  {[-0.7, 0, 0.7].map((z) => <span class="key-depth absolute inset-0" style={`transform: translateZ(${z}px); background: linear-gradient(135deg, #f6d48a, #d9a24a); -webkit-mask: url(${doorKey.src}) center / 100% 100% no-repeat; mask: url(${doorKey.src}) center / 100% 100% no-repeat`}></span>)}
-                  <img src={doorKey.src} alt="" width="135" height="115" class="key-depth absolute inset-0 h-full w-full" decoding="async" style={`transform: translateZ(calc(-1 * var(--key-face, 0px))); filter: brightness(calc(1 + (${seg(0, 0.06)} - ${segv('var(--door-a)', 'calc(var(--door-a) + 0.1)')}) * .45)) drop-shadow(0 0 calc(${seg(0, 0.06)} * 6px) rgb(255 220 140))`} />
-                  <img src={doorKey.src} alt="" width="135" height="115" class="absolute inset-0 h-full w-full" decoding="async" style={`transform: translateZ(var(--key-face, 0px)); filter: brightness(calc(1 + (${seg(0, 0.06)} - ${segv('var(--door-a)', 'calc(var(--door-a) + 0.1)')}) * .45)) drop-shadow(0 0 calc(${seg(0, 0.06)} * 6px) rgb(255 220 140))`} />
+              <div class="absolute" style="left:7.667%; top:53.809%; width:22.5%; height:9.034%">
+                <!-- The key turns over on its shaft. Drawn flat (no 3D, so every browser shows it the same): it narrows
+                     across the shaft, never thinner than a sliver, then opens out the other way round (heart upright).
+                     The quick middle stretch (--key-m1 to --key-m2) is the side-on moment. -->
+                <div class="absolute inset-0" style={`transform-origin: 8.89% 84.35%; transform: rotate(146.3deg) scale(1, calc(1 - .85 * ${segv('var(--key-a)', 'var(--key-m1)')} - .3 * ${segv('var(--key-m1)', 'var(--key-m2)')} - .85 * ${segv('var(--key-m2)', 'var(--key-b)')})) rotate(-146.3deg)`}>
+                  <img src={doorKey.src} alt="" width="135" height="115" class="absolute inset-0 h-full w-full" decoding="async" />
+                  <!-- the key lit up while it turns: a brighter copy fading in and out -->
+                  <img src={doorKey.src} alt="" width="135" height="115" class="absolute inset-0 h-full w-full" decoding="async" style={`filter: brightness(1.45) drop-shadow(0 0 4px rgb(255 220 140)); opacity: calc(${seg(0, 0.06)} - ${segv('var(--door-a)', 'calc(var(--door-a) + 0.1)')})`} />
                 </div>
               </div>
             </div>
