@@ -29,7 +29,7 @@ export const articles: Article[] = [
     title: 'My literary friendship',
     subtitle: 'with Jane Austen and C. S. Lewis',
     teaser: 'Some friendships grow over time; others begin with a chance encounter. On befriending two authors long after they have gone, and the pilgrimages that followed.',
-    published: 'First published in Issue 4, Autumn 2025, of the Carmelite magazine (carmelite.uk.net), marking 250 years since Jane Austen’s birth.',
+    published: 'First published in Beacon, the quarterly magazine of the Centre for Applied Carmelite Spirituality, Oxford, Issue 4, Autumn Edition · October 2025.',
     blocks: [
       { p: 'Some friendships grow over time, like a flower that we water and nurture through a variety of seasons. Other friendships develop much quicker, and yet it was a chance encounter that led us into an alley where we met this new accidental friend. Here, I am not talking about real-time friends, those we meet in person. There is another kind of friendship that I have come to value – literary friendship, especially as I found it in C. S. Lewis and Jane Austen. Literary friendships are usually considered between characters in books, but as you will see, I am going to use the term in a different context.' },
       { p: 'A unique friendship can be formed with our favourite authors even after they’ve passed away. These friendships are of a different quality than when we befriend saints in Heaven, but there are commonalities. My own such friendship is with C. S. Lewis. I can’t recall if it was <em>The Chronicles of Narnia</em> or <em>Surprised by Joy</em> that began our acquaintance, but it led me to research his life while studying for my MA in 2007. That same year, I first visited Oxford. I saw the Eagle and Child pub where his literary group, the Inklings, used to meet, and it was easy to imagine him there. I also visited his grave at Holy Trinity Church in Headington, near The Kilns, where he lived for much of his life. Ever since that first visit, I’ve felt a special atmosphere in Oxford – a remnant of the story of Jack, as his friends called him, that still lingers in the city.' },
@@ -60,7 +60,7 @@ export const articles: Article[] = [
     kicker: 'A reflection',
     title: 'When Oxford turns into Narnia',
     teaser: 'Walking in the footsteps of C. S. Lewis: Magdalen at Evensong, the reluctant convert, a quiet grave in Headington, and a young stag in the churchyard.',
-    published: 'Written for the Messenger.',
+    published: 'First published in Conversations, Dominican Publications, February 2025.',
     blocks: [
       { p: 'There are a few cities that have attracted me with their stories, because something in their story wants to illuminate mine. In recent times Oxford has been alluring me like a stranger that wishes to become an old friend. The fact that one of my favourite writers lived there, and that on every corner you find beauty and history adds to its appeal.' },
       { p: 'C. S. Lewis, a native of Belfast, spent more than 30 years of his life living in Oxford.' },
@@ -83,7 +83,7 @@ export const articles: Article[] = [
     title: 'Jane Austen',
     subtitle: '250 years since the birth of the literary giant',
     teaser: 'From a wintry rectory in Steventon to her humble writing desk at Chawton and her grave in Winchester Cathedral: a flower that blossomed out of snow-covered earth.',
-    published: 'First published in Conversations magazine, 2025.',
+    published: 'First published in Conversations, Dominican Publications, January 2026.',
     blocks: [
       { p: 'It was 16 December 1775, a wintry cold day in the small village of Steventon, Hampshire, in rural England. In the rectory of Steventon, a girl was born that evening, the second youngest child of Revd George Austen and his wife Cassandra, <em>née</em> Leigh. Among the eight children there were only two girls, Cassandra and Jane, who would become the closest friends for the rest of Jane’s life. No one could have anticipated the path Jane would take, nor that from this little girl something mighty would come, delivered by an unusual means for a woman of that time – a pen.' },
       { p: 'The year 2025 marked 250 years since that wintry December when Jane Austen was born. She reminds me of a flower that blossomed out of snow-covered earth, in conditions that weren’t perfect. The struggles she went through, financial and otherwise, shaped her character and her literary brilliance. She did not have an easy life, and yet a life of ease never would have created the magnanimous person that she was.' },
