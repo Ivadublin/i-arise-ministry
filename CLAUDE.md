@@ -67,7 +67,7 @@ Iva often sends changes as screenshots with notes, or as a Word document with ne
 - A higher-resolution portrait
 - What each part of the key stands for, for hover labels on the 3D key
 
-**Wording choices still to confirm with Iva:** "where Heaven is a limit" on the Vision page (kept as written); "the living of the virtues" kept in the Jane Austen treasure; the Oxford talk says "given yearly at Boars Hill, Oxford", though 2024 was in London; the Jane Austen article was typed from photos of the printed pages.
+**Wording choices still to confirm with Iva:** "where Heaven is a limit" on the Vision page (kept as written); the Oxford talk says "given yearly at Boars Hill, Oxford", though 2024 was in London; the Jane Austen article was typed from photos of the printed pages.
 
 ## Content rules
 
