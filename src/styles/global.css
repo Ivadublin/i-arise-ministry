@@ -161,11 +161,15 @@
     opacity: var(--t);
     transform: translateY(calc((1 - var(--t)) * 28px));
   }
+  /* Chapter I's roses: about the size of the snowflakes they grow from (bigger still on phones, below) */
+  #thaw .rose-bloom { transform: scale(1.2); transform-box: fill-box; transform-origin: center; }
   /* Phones: chapter I starts rising while the door's light fills the screen, on the dark night
      blue, so there is no empty white; the blue then fades to the chapter's pale blue as the words
      fade in. Desktop is unchanged. */
   @media (max-width: 767.98px) {
     #thaw { margin-top: -32svh; z-index: 0; }
+    /* the roses a little bigger on phones */
+    #thaw .rose-bloom { transform: scale(1.45); transform-box: fill-box; transform-origin: center; }
     /* the dark night blue (soft top edge) under the snowflakes as the chapter rises; as it settles the
        blue fades into the chapter's pale blue, which covers what is left of the door's light and fades
        out again at the end of the chapter so the next colour change is as gentle as before */
