@@ -6,7 +6,8 @@ import DoorCard from '../components/DoorCard.astro';
 import HeartKey from '../components/HeartKey.astro';
 import Emblem3D from '../components/Emblem3D.astro';
 import { journeyWays } from '../config/site';
-import doorLeaf from '../assets/story/door-leaf.png';
+import doorLeafNoKey from '../assets/story/door-leaf-nokey.png';
+import doorKey from '../assets/story/door-key.png';
 import thereseHeart from '../assets/story/therese-heart.png';
 import ivaPortrait from '../assets/people/iva-portrait.jpg';
 
@@ -55,8 +56,16 @@ const companions = [
         <div class="absolute inset-0 rounded-t-full bg-gradient-to-b from-[#fff3d6] via-[#f0c98a] to-[#e1806f]"></div>
         <Emblem3D name="shamrock" size="5.5rem" sparkles={false} shadow={false} class="absolute left-1/2 top-[22%] -translate-x-1/2" />
         <div class="absolute inset-0 [perspective:900px]">
-          <div class="absolute inset-0 origin-right [transform-style:preserve-3d]" style={`transform: rotateY(calc(${seg(0.05, 0.5)} * 100deg))`}>
-            <Image src={doorLeaf} alt="" widths={[300, 600]} sizes="12rem" class="absolute inset-0 h-full w-full" loading="eager" />
+          <div class="absolute inset-0 origin-right [transform-style:preserve-3d]" style={`transform: rotateY(calc(${seg(0.12, 0.55)} * 100deg))`}>
+            <Image src={doorLeafNoKey} alt="" widths={[300, 600]} sizes="12rem" class="absolute inset-0 h-full w-full" loading="eager" />
+            <!-- the key: as you start to scroll it turns in the lock and glows, then the door opens.
+                 It is lifted from Iva's door artwork (door-key.png) and placed exactly where it was painted. -->
+            <div class="pointer-events-none absolute inset-0" style="transform: translateZ(1px)">
+              <div class="absolute rounded-full" style={`left:19.5%; top:57.9%; width:70%; aspect-ratio:1; transform: translate(-50%, -50%) scale(calc(.6 + ${seg(0, 0.07)} * .6)); background: radial-gradient(circle, rgb(255 246 214 / .95) 0%, rgb(255 214 130 / .7) 28%, rgb(255 190 110 / 0) 68%); mix-blend-mode: screen; opacity: calc(${seg(0, 0.07)} - ${seg(0.12, 0.24)} * .75)`}></div>
+              <div class="absolute" style="left:8.667%; top:54.05%; width:18.5%; height:8.72%; perspective: 260px">
+                <img src={doorKey.src} alt="" width="111" height="111" class="absolute inset-0 h-full w-full" decoding="async" style={`transform-origin: 5.4% 84.7%; transform: rotate3d(.804, -.595, 0, calc(${seg(0.01, 0.1)} * 180deg)); filter: brightness(calc(1 + (${seg(0, 0.06)} - ${seg(0.12, 0.22)}) * .45)) drop-shadow(0 0 calc(${seg(0, 0.06)} * 6px) rgb(255 220 140))`} />
+              </div>
+            </div>
             <!-- the door's thickness, seen as it swings -->
             <span class="absolute left-0 top-[23.6%] bottom-0 w-[0.55rem] origin-left bg-gradient-to-r from-[#f2cbbd] to-[#d99a88]" style="transform: rotateY(90deg)"></span>
           </div>
