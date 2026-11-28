@@ -36,6 +36,9 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:locale" content="en_IE" />
     <!-- TODO-CONTENT: add og:image once the logo and photography are supplied. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Cloudflare Web Analytics: counts visits without cookies or personal data (see the privacy page).
+         The token is public; it only tells Cloudflare which site the visits belong to. -->
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "54a4f92b34bc43899b41d0dc07d43f16"}'></script>
   </head>
   <body class="min-h-screen flex flex-col">
     <a

@@ -35,6 +35,7 @@ Iva often sends changes as screenshots with notes, or as a Word document with ne
 - Fonts: Alegreya (headings) and Alegreya Sans (text).
 - Colours: Restoration Red #CB5B59, Warm Coral #E1806F, Contemplative Blue #2C4681, Ivory #F8F1E8, Parchment #EFE4D4, Sage #426668, Gold #D9AD65.
 - Written in Iva's first person.
+- Visitor numbers: Cloudflare Web Analytics (no cookies, no personal data), added by hand in `src/layouts/BaseLayout.astro` because Cloudflare's automatic setup does not reach a Workers site. Figures are in Iva's Cloudflare account under Analytics & Logs > Web Analytics, from 28 November 2026. The privacy page says so; keep it in step.
 
 **Settings in `src/config/site.ts`:**
 - `url: 'https://iarise.ie'`
