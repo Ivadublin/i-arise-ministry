@@ -161,8 +161,10 @@
     opacity: var(--t);
     transform: translateY(calc((1 - var(--t)) * 28px));
   }
-  /* Phones: the first chapter's words are already there as it rises out of the door's light. */
+  /* Phones: chapter I starts rising while the door's light fills the screen, with its words
+     already in place, so there is no long empty white before it. Desktop is unchanged. */
   @media (max-width: 767.98px) {
+    #thaw { margin-top: -32svh; }
     #thaw .story-text { opacity: 1; transform: none; }
   }
   /* Small looping life inside scenes */
