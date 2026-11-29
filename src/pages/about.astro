@@ -4,6 +4,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import KeyMotif from '../components/KeyMotif.astro';
 import Placeholder from '../components/Placeholder.astro';
 import ivaPortrait from '../assets/people/iva-portrait.jpg';
+import foxCubs from '../assets/foxes/fox-cubs-with-mother.jpg';
+import foxRose from '../assets/foxes/rose.jpg';
+import foxLittle from '../assets/foxes/little.jpg';
+import foxLily from '../assets/foxes/lily.jpg';
+
+/** Iva's fox friends: her own photos (signed "Iva Beranek Photography"), each with her words. */
+const foxes = [
+  { img: foxCubs, alt: 'A fox mother standing on the lawn in a garden of pink flowers, with her cubs climbing over her.', text: 'One morning I looked through my window and noticed small bear-like animals in the garden. They were fox cubs! But they didn’t have the white dot on their tail, nor were they orange yet. They were born in my garden and soon became my friends. Their mother, however, was afraid of me and would run away.' },
+  { img: foxRose, alt: 'Rose, a young fox, close up, taking a piece of cheese from Iva’s hand.', text: 'They got used to the sound of my voice, and would come when I called them. This is Rose. She was the first to trust me, and even ate from my hands. When she outgrew the garden and went to live elsewhere, she would still come to greet me. I would hear a strange sound in front of my window, and when I looked, it was her calling me.' },
+  { img: foxLittle, alt: 'Little, a red fox, standing on the grass among autumn leaves and looking back at the camera.', text: 'This is Little, Rose’s sister, and together with her my favourite fox friend. She stayed in the garden and had cubs there herself. One of my favourite memories is when I opened the window and started singing a song about Jesus, thinking no one could hear me. But Little came out of the bush, recognising my voice, and sat in front of me and listened.' },
+  { img: foxLily, alt: 'Lily, a young fox cub, standing on a garden path by the ivy and looking straight at the camera.', text: 'Lily was Little’s cub. Because her mum wasn’t afraid of me, Lily trusted me even more. I could have petted her, because she would jump to my window. I did my best to discourage her, and I never touched her because not everyone loves foxes. As most stories go, even the real stories like this one, we had a neighbour who fitted the category of not liking them. I, however, am forever grateful that they found a home in my garden, and since then in my heart.' },
+];
 
 const education = [
   { title: 'PhD in Christian Spirituality', place: 'Milltown Institute, Dublin' },
@@ -66,6 +78,13 @@ const education = [
 
       <h2>Beyond work</h2>
       <p>I love nature, and photographing Dublin’s urban foxes.</p>
+      {foxes.map((f) => (
+        <figure class="fox not-prose">
+          <Image src={f.img} alt={f.alt} widths={[504, 750, 1008].filter((w) => w <= f.img.width)} sizes="(min-width: 768px) 28rem, 100vw" class="fox-photo" />
+          <figcaption>{f.text}</figcaption>
+        </figure>
+      ))}
+      <p>They taught me so much. Now I know that the harmony that existed in the Garden of Eden before the fall is possible even in our time. And we need to protect our Irish wildlife.</p>
     </article>
 
     <aside class="space-y-10">
@@ -87,3 +106,9 @@ const education = [
     </aside>
   </div>
 </BaseLayout>
+
+<style>
+  .fox { margin: 2.5rem 0 0; }
+  .fox-photo { display: block; width: 100%; max-width: 28rem; height: auto; border-radius: 1.25rem; box-shadow: 0 10px 30px rgb(32 43 68 / .14); }
+  .fox figcaption { margin-top: 1.1rem; }
+</style>

@@ -55,6 +55,7 @@ Iva often sends changes as screenshots with notes, or as a Word document with ne
 - **Retreats & Speaking (`src/pages/journey/retreats-speaking.astro`):** two day retreats, "Where there is no love, put love" and "Healing past wounds: forgiveness and writing a new story with your life", with posters. The posters show past dates and prices, so the page text leaves those out. Also a list of talks given.
 - **Books (`src/pages/books.astro`, one file per book in `src/content/books/`):** covers from Iva's print files, descriptions from the back covers, and Amazon links for the two children's books (Veronica's Bookstore and its sequel The Year of Celebrations).
 - **Articles (`src/data/articles.ts`, page `src/pages/articles/[slug].astro`):** three published articles, each on a themed page (winter Narnia, Regency rose, or both): "My literary friendship with Jane Austen and C. S. Lewis", "When Oxford turns into Narnia", "Jane Austen: 250 years since the birth of the literary giant".
+- **About (`src/pages/about.astro`):** under "Beyond work", Iva's fox story with four of her own photos (`src/assets/foxes/`, signed "Iva Beranek Photography"; keep the signature, never crop it out). Photos are saved without hidden location or camera details.
 - **Treasures (`src/pages/treasures.astro`):** what Iva treasures, in her words. Not a blog.
 - **Vision (`src/pages/vision.astro`):** the fuller story and the ARISE values.
 
