@@ -81,6 +81,7 @@ const education = [
       {foxes.map((f) => (
         <figure class="fox not-prose">
           <Image src={f.img} alt={f.alt} widths={[504, 750, 1008].filter((w) => w <= f.img.width)} sizes="(min-width: 768px) 28rem, 100vw" class="fox-photo" />
+          <p class="fox-credit">© Iva Beranek</p>
           <figcaption>{f.text}</figcaption>
         </figure>
       ))}
@@ -110,5 +111,6 @@ const education = [
 <style>
   .fox { margin: 2.5rem 0 0; }
   .fox-photo { display: block; width: 100%; max-width: 28rem; height: auto; border-radius: 1.25rem; box-shadow: 0 10px 30px rgb(32 43 68 / .14); }
-  .fox figcaption { margin-top: 1.1rem; }
+  .fox-credit { max-width: 28rem; margin-top: .5rem !important; text-align: right; font-family: var(--font-display); font-style: italic; font-size: .95rem !important; color: var(--color-ink-soft); }
+  .fox figcaption { margin-top: .6rem; }
 </style>
