@@ -1,0 +1,90 @@
+---
+/**
+ * A small gold "back to top" arrow (no circle), bottom right. It stays hidden while people read.
+ * It only appears when someone is clearly heading back up the page (a few scrolls upwards, well
+ * down from the top), and it disappears again if they scroll down, reach the top, or simply don't
+ * use it for a few seconds. Iva found an always-visible arrow distracting; this is the quiet version.
+ * The footer's "Back to top" link (BackToTop.astro) is always there as well.
+ */
+---
+<a href="#top" class="scroll-up-arrow" aria-label="Back to top" title="Back to top" data-scroll-up-arrow tabindex="-1">
+  <svg class="arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 11.5 10 6.5l5 5" />
+    <path d="M10 7v8" />
+  </svg>
+</a>
+
+<style>
+  .scroll-up-arrow {
+    position: fixed;
+    right: max(.9rem, env(safe-area-inset-right));
+    bottom: max(.9rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    color: #bf8f3a;                                       /* warm gold */
+    filter: drop-shadow(0 1px 1.5px rgb(20 27 45 / .35));
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(.4rem);
+    pointer-events: none;
+    transition: opacity .4s ease, transform .4s ease, color .2s ease;
+  }
+  .scroll-up-arrow .arrow { width: 100%; height: 100%; }
+  /* the arrow is small, but a finger still has a comfortable area to tap */
+  .scroll-up-arrow::before { content: ''; position: absolute; inset: -.8rem; }
+  .scroll-up-arrow.is-shown { opacity: .85; transform: none; pointer-events: auto; }
+  .scroll-up-arrow:hover { opacity: 1; color: var(--color-restoration-deep); }
+  @media (min-width: 768px) {
+    .scroll-up-arrow { right: 1.6rem; bottom: 1.6rem; width: 1.2rem; height: 1.2rem; }
+  }
+  @media print { .scroll-up-arrow { display: none; } }
+</style>
+
+<script>
+  const arrow = document.querySelector<HTMLAnchorElement>('[data-scroll-up-arrow]');
+  if (arrow) {
+    const HIDE_AFTER = 4000;            // ms without using it
+    let lastY = window.scrollY;
+    let upSince = 0;                    // how far (px) the visitor has scrolled up in this stretch
+    let upMoves = 0;                    // how many separate upward scrolls in this stretch
+    let lastUpAt = 0;
+    let hideTimer = 0;
+
+    const hide = () => { arrow.classList.remove('is-shown'); window.clearTimeout(hideTimer); };
+    const show = () => {
+      arrow.classList.add('is-shown');
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => { if (!arrow.matches(':hover')) hide(); }, HIDE_AFTER);
+    };
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const dy = y - lastY;
+      lastY = y;
+      if (y < window.innerHeight) { upSince = 0; upMoves = 0; hide(); return; }   // close to the top already
+      if (dy > 2) { upSince = 0; upMoves = 0; hide(); return; }                   // reading on, downwards
+      if (dy < 0) {
+        const now = performance.now();
+        if (now - lastUpAt > 250) upMoves += 1;   // a new flick or wheel turn upwards
+        lastUpAt = now;
+        upSince -= dy;
+        // clearly heading back up: two or three upward scrolls, covering a good part of the screen
+        if (upMoves >= 2 && upSince > window.innerHeight * 0.6) show();
+        else if (arrow.classList.contains('is-shown')) show();             // keep it while they carry on up
+      }
+    }, { passive: true });
+
+    arrow.addEventListener('mouseleave', () => {
+      if (arrow.classList.contains('is-shown')) show();
+    });
+    arrow.addEventListener('click', (e) => {
+      e.preventDefault();
+      hide();
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+</script>
