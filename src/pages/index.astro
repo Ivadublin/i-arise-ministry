@@ -29,6 +29,7 @@ const threadLine = (twist: number, step = 0.5) => {
 };
 const thread = { centre: threadLine(0, 4), a: threadLine(1), b: threadLine(-1) };
 
+
 const explore = [
   { title: 'Treasures', href: '/treasures/', line: 'The things I treasure, and the people who inspire my life and work.' },
   { title: 'Books', href: '/books/', line: 'My books, and where to find them.' },
@@ -133,38 +134,26 @@ const companions = [
   <!-- From here a golden thread runs down the page -->
   <div id="thread-wrap" class="relative">
     <!-- The thread: a soft glow, two twisted strands (deep and light gold) and travelling glints of light.
-         It slides down as you scroll, as if pulled (#thread-slide), and now and then sways gently (#thread-sway). -->
+         It slides down as you scroll, as if pulled (#thread-slide), and now and then sways gently (#thread-sway).
+         At its end the same strands curl round into a small loop, as in Iva's illustration in The Year of Celebrations;
+         the loop is added by the script below so it stays round however tall the page is. -->
     <svg class="pointer-events-none absolute left-1.5 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 overflow-visible md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <mask id="thread-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="160" height="1000">
-          <rect x="-60" y="0" width="160" height="1000" fill="#fff" />
+        <mask id="thread-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="160" height="1400">
+          <rect id="thread-clip" x="-60" y="0" width="160" height="1000" fill="#fff" />
         </mask>
       </defs>
       <g mask="url(#thread-mask)">
        <g id="thread-slide">
         <g id="thread-sway">
-          <path id="thread-glow" d={thread.centre} fill="none" stroke="#e9c785" stroke-opacity=".3" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter: blur(3px)" />
-          <path d={thread.a} fill="none" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
-          <path d={thread.b} fill="none" stroke="#efd08e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
-          <path id="thread-glint" d={thread.centre} fill="none" stroke="#fff4d6" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="0.006 0.094" style="filter: drop-shadow(0 0 4px rgb(255 236 190 / .95)) drop-shadow(0 0 10px rgb(217 173 101 / .8))" />
+          <path id="thread-glow" data-twist="0" d={thread.centre} fill="none" stroke="#e9c785" stroke-opacity=".3" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter: blur(3px)" />
+          <path data-twist="1" d={thread.a} fill="none" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          <path data-twist="-1" d={thread.b} fill="none" stroke="#efd08e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          <path id="thread-glint" data-twist="0" d={thread.centre} fill="none" stroke="#fff4d6" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="0.006 0.094" style="filter: drop-shadow(0 0 4px rgb(255 236 190 / .95)) drop-shadow(0 0 10px rgb(217 173 101 / .8))" />
         </g>
        </g>
       </g>
     </svg>
-    <!-- The end of the thread: a small golden ring with a sparkle, as in Iva's illustration in The Year of Celebrations.
-         The whole thread, with its natural end and this ring, slides down as the reader scrolls, as if being pulled,
-         and slides back up when scrolling up. So the ring always looks exactly as at the thread's real end. -->
-    <div id="thread-end" class="pointer-events-none absolute left-[12px] top-0 z-0 opacity-0 md:left-1/2" aria-hidden="true">
-      <svg class="h-[19px] w-[19px] -translate-x-1/2 overflow-visible md:h-7 md:w-7" viewBox="-14 -3 28 28">
-        <circle cx="0" cy="9" r="8" fill="#e9c785" fill-opacity=".35" style="filter: blur(3px)" />
-        <path d="M0 -3 V2.4" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" />
-        <circle cx="0" cy="8.5" r="6" fill="none" stroke="#b8862f" stroke-width="2.4" />
-        <path d="M-4.4 5 A6 6 0 0 1 3.2 3.4" fill="none" stroke="#f6dfa6" stroke-width="1.1" stroke-linecap="round" />
-        <g id="thread-sparkle" transform="translate(5.2 10.6)" style="filter: drop-shadow(0 0 3px rgb(255 236 190 / .95)) drop-shadow(0 0 7px rgb(217 173 101 / .8))">
-          <path d="M0 -7 L1 -1 L7 0 L1 1 L0 7 L-1 1 L-7 0 L-1 -1 Z" fill="#fff8e4" />
-        </g>
-      </svg>
-    </div>
 
     <!-- ============ 3. THE GOLDEN SHAMROCK ============ -->
     <StoryChapter id="gold" bg="#1b2440" tone="dark" side="right" number="II" eyebrow="The golden thread" title="Ireland is covered in gold">
@@ -376,21 +365,41 @@ const companions = [
     const after = document.querySelector<HTMLElement>('[data-after-story]');
     const wrap = document.getElementById('thread-wrap');
     const slide = document.getElementById('thread-slide');
-    const threadEnd = document.getElementById('thread-end');
     const threadSvg = document.getElementById('thread-sway')?.closest('svg');
-    let threadT = 0;   // how far the thread has been pulled down, 0 to 1
-    let swayX = 0;     // the thread's current sway, in drawing units
-    // Keep the ring at the thread's real end, which is where the pulled thread now reaches.
-    function placeRing() {
-      if (!threadEnd || !threadSvg || !wrap) return;
+    const threadClip = document.getElementById('thread-clip');
+    const threadPaths = Array.from(document.querySelectorAll<SVGPathElement>('#thread-sway path[data-twist]'));
+    threadPaths.forEach((p) => { p.dataset.base = p.getAttribute('d') ?? ''; });
+    // The loop at the thread's end: the very same strands carry on, run down a little and curl once round.
+    // The thread's drawing is stretched to the page's height, so the loop is worked out in real pixels here
+    // and turned back into the drawing's units; that way it is always round, and truly one thread.
+    function shapeLoop() {
+      if (!threadSvg) return;
       const sv = threadSvg.getBoundingClientRect();
-      const w = wrap.getBoundingClientRect();
-      const ringSvg = threadEnd.firstElementChild as SVGElement | null;
-      const scale = (ringSvg?.getBoundingClientRect().width ?? 28) / 28; // px per ring-drawing unit
-      threadEnd.style.top = `${(sv.top - w.top + threadT * sv.height - 3 * scale).toFixed(1)}px`;
-      threadEnd.style.transform = `translateX(${(swayX * sv.width / 40).toFixed(2)}px)`;
-      threadEnd.classList.toggle('opacity-100', threadT > 0.003);
+      if (!sv.height) return;
+      const ux = sv.width / 40, uy = sv.height / 1000;          // pixels per drawing unit, across and down
+      const small = window.innerWidth < 768;
+      const r = small ? 4.6 : 6.5, stem = small ? 3 : 4;        // loop size in pixels
+      const arc = 2 * Math.PI * r * 1.06;                         // once round, crossing a little at the top
+      for (const p of threadPaths) {
+        const twist = Number(p.dataset.twist);
+        const pts: string[] = [];
+        for (let d = 0.25; d <= stem + arc; d += 0.25) {
+          let x: number, y: number, nx: number, ny: number;
+          if (d <= stem) { x = 0; y = d; nx = 1; ny = 0; }
+          else {
+            const a = -Math.PI / 2 + (d - stem) / r;
+            x = r * Math.cos(a); y = stem + r + r * Math.sin(a); nx = Math.cos(a); ny = Math.sin(a);
+          }
+          const w = twist * 0.6 * Math.sin((2 * Math.PI * d) / 5) * Math.min(1, d / 4);
+          pts.push(`${(20 + (x + nx * w) / ux).toFixed(3)} ${(1000 + (y + ny * w) / uy).toFixed(3)}`);
+        }
+        p.setAttribute('d', `${p.dataset.base} L${pts.join(' L')}`);
+      }
+      threadClip?.setAttribute('height', (1000 + (stem + 2 * r + 12) / uy).toFixed(2));
     }
+    shapeLoop();
+    window.addEventListener('resize', shapeLoop);
+    window.addEventListener('load', shapeLoop);
     let ticking = false;
 
     function update() {
@@ -411,8 +420,7 @@ const companions = [
         const t = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
         // Slide the whole thread down: its end sits t of the way down the thread's area.
         slide.setAttribute('transform', `translate(0 ${((t - 1) * 1000).toFixed(1)})`);
-        threadT = t;
-        placeRing();
+
       }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
@@ -427,7 +435,6 @@ const companions = [
     const sway = document.getElementById('thread-sway');
     const glint = document.getElementById('thread-glint');
     const glow = document.getElementById('thread-glow');
-    const sparkle = document.getElementById('thread-sparkle');
     if (wrap && sway && glint && glow) {
       let running = false;
       let start = 0;
@@ -446,12 +453,7 @@ const companions = [
           x = amp * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u);
         }
         sway.setAttribute('transform', `translate(${x.toFixed(2)} 0)`);
-        swayX = x;
-        placeRing();
-        if (sparkle) {
-          const tw = 0.75 + 0.25 * Math.sin(ms / 650);
-          sparkle.setAttribute('transform', `translate(5.2 10.6) scale(${tw.toFixed(3)}) rotate(${(ms / 220 % 360).toFixed(1)})`);
-        }
+
         requestAnimationFrame(frame);
       };
       new IntersectionObserver(([e]) => {
