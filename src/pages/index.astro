@@ -133,43 +133,31 @@ const companions = [
   <!-- From here a golden thread runs down the page -->
   <div id="thread-wrap" class="relative">
     <!-- The thread: a soft glow, two twisted strands (deep and light gold) and travelling glints of light.
-         It is revealed as you scroll (#thread-reveal), and now and then sways gently (#thread-sway). -->
+         It slides down as you scroll, as if pulled (#thread-slide), and now and then sways gently (#thread-sway). -->
     <svg class="pointer-events-none absolute left-1.5 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 overflow-visible md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <mask id="thread-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="160" height="1000">
-          <rect id="thread-reveal" x="-60" y="0" width="160" height="0" fill="#fff" />
+          <rect x="-60" y="0" width="160" height="1000" fill="#fff" />
         </mask>
       </defs>
       <g mask="url(#thread-mask)">
+       <g id="thread-slide">
         <g id="thread-sway">
           <path id="thread-glow" d={thread.centre} fill="none" stroke="#e9c785" stroke-opacity=".3" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter: blur(3px)" />
           <path d={thread.a} fill="none" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
           <path d={thread.b} fill="none" stroke="#efd08e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
           <path id="thread-glint" d={thread.centre} fill="none" stroke="#fff4d6" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="0.006 0.094" style="filter: drop-shadow(0 0 4px rgb(255 236 190 / .95)) drop-shadow(0 0 10px rgb(217 173 101 / .8))" />
         </g>
+       </g>
       </g>
     </svg>
-    <!-- The end of the thread: a small golden ring with a sparkle, as in Iva's illustration in
-         The Year of Celebrations. It hangs from the tip of the thread like the end you pull: as the reader scrolls
-         down, the thread unrolls and the ring travels with its tip; scrolling up rolls it back in. The strands gather
-         into one cord just above the ring, so the ring is part of the thread, not stuck on. Never faded.
-         Kept in its own little drawing (placed by the script below) so the ring stays round. -->
+    <!-- The end of the thread: a small golden ring with a sparkle, as in Iva's illustration in The Year of Celebrations.
+         The whole thread, with its natural end and this ring, slides down as the reader scrolls, as if being pulled,
+         and slides back up when scrolling up. So the ring always looks exactly as at the thread's real end. -->
     <div id="thread-end" class="pointer-events-none absolute left-[12px] top-0 z-0 opacity-0 md:left-1/2" aria-hidden="true">
-      <svg class="h-[31px] w-[19px] -translate-x-1/2 overflow-visible md:h-[46px] md:w-7" viewBox="-14 -21 28 46">
-        <defs>
-          <linearGradient id="thread-gather" gradientUnits="userSpaceOnUse" x1="0" y1="-21" x2="0" y2="-9">
-            <stop offset="0" stop-color="#b8862f" stop-opacity="0" />
-            <stop offset="1" stop-color="#b8862f" stop-opacity="1" />
-          </linearGradient>
-          <linearGradient id="thread-gather-light" gradientUnits="userSpaceOnUse" x1="0" y1="-21" x2="0" y2="-9">
-            <stop offset="0" stop-color="#f6dfa6" stop-opacity="0" />
-            <stop offset="1" stop-color="#f6dfa6" stop-opacity="1" />
-          </linearGradient>
-        </defs>
+      <svg class="h-[19px] w-[19px] -translate-x-1/2 overflow-visible md:h-7 md:w-7" viewBox="-14 -3 28 28">
         <circle cx="0" cy="9" r="8" fill="#e9c785" fill-opacity=".35" style="filter: blur(3px)" />
-        <!-- the two strands gather into one cord just above the ring, covering the thread's tip -->
-        <path d="M0 -21 V2.4" stroke="url(#thread-gather)" stroke-width="2.4" stroke-linecap="round" />
-        <path d="M0.3 -21 V1.5" stroke="url(#thread-gather-light)" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M0 -3 V2.4" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" />
         <circle cx="0" cy="8.5" r="6" fill="none" stroke="#b8862f" stroke-width="2.4" />
         <path d="M-4.4 5 A6 6 0 0 1 3.2 3.4" fill="none" stroke="#f6dfa6" stroke-width="1.1" stroke-linecap="round" />
         <g id="thread-sparkle" transform="translate(5.2 10.6)" style="filter: drop-shadow(0 0 3px rgb(255 236 190 / .95)) drop-shadow(0 0 7px rgb(217 173 101 / .8))">
@@ -387,24 +375,20 @@ const companions = [
     const bg = document.getElementById('story-bg');
     const after = document.querySelector<HTMLElement>('[data-after-story]');
     const wrap = document.getElementById('thread-wrap');
-    const reveal = document.getElementById('thread-reveal');
+    const slide = document.getElementById('thread-slide');
     const threadEnd = document.getElementById('thread-end');
     const threadSvg = document.getElementById('thread-sway')?.closest('svg');
-    let threadT = 0;   // how much of the thread is unrolled, 0 to 1
+    let threadT = 0;   // how far the thread has been pulled down, 0 to 1
     let swayX = 0;     // the thread's current sway, in drawing units
-    // Same winding line as the thread's drawing (see threadCentre at the top of this file).
-    const centreAt = (y: number) => 20 + 10 * Math.sin((2 * Math.PI * y) / 300) * Math.min(1, (1000 - y) / 40);
-    // Hang the ring from the tip of the thread, wherever the tip is.
+    // Keep the ring at the thread's real end, which is where the pulled thread now reaches.
     function placeRing() {
       if (!threadEnd || !threadSvg || !wrap) return;
       const sv = threadSvg.getBoundingClientRect();
       const w = wrap.getBoundingClientRect();
       const ringSvg = threadEnd.firstElementChild as SVGElement | null;
       const scale = (ringSvg?.getBoundingClientRect().width ?? 28) / 28; // px per ring-drawing unit
-      const y = threadT * 1000;
-      const unitX = sv.width / 40, unitY = sv.height / 1000;
-      threadEnd.style.top = `${(sv.top - w.top + y * unitY - 21 * scale).toFixed(1)}px`;
-      threadEnd.style.transform = `translateX(${((centreAt(y) - 20 + swayX) * unitX).toFixed(2)}px)`;
+      threadEnd.style.top = `${(sv.top - w.top + threadT * sv.height - 3 * scale).toFixed(1)}px`;
+      threadEnd.style.transform = `translateX(${(swayX * sv.width / 40).toFixed(2)}px)`;
       threadEnd.classList.toggle('opacity-100', threadT > 0.003);
     }
     let ticking = false;
@@ -422,10 +406,11 @@ const companions = [
       }
       if (after && after.getBoundingClientRect().top < mid) colour = after.dataset.bg ?? colour;
       if (bg) bg.style.backgroundColor = colour;
-      if (wrap && reveal) {
+      if (wrap && slide) {
         const r = wrap.getBoundingClientRect();
         const t = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
-        reveal.setAttribute('height', (t * 1000).toFixed(1));
+        // Slide the whole thread down: its end sits t of the way down the thread's area.
+        slide.setAttribute('transform', `translate(0 ${((t - 1) * 1000).toFixed(1)})`);
         threadT = t;
         placeRing();
       }
