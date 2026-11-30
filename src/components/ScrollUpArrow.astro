@@ -36,7 +36,10 @@
   /* the arrow is small, but a finger still has a comfortable area to tap */
   .scroll-up-arrow::before { content: ''; position: absolute; inset: -.8rem; }
   .scroll-up-arrow.is-shown { opacity: .85; transform: none; pointer-events: auto; }
-  .scroll-up-arrow:hover { opacity: 1; color: var(--color-restoration-deep); }
+  /* Only with a real mouse: phones keep a tapped element 'hovered', which would keep the arrow showing. */
+  @media (hover: hover) and (pointer: fine) {
+    .scroll-up-arrow.is-shown:hover { opacity: 1; color: var(--color-restoration-deep); }
+  }
   @media (min-width: 768px) {
     .scroll-up-arrow { right: 1.6rem; bottom: 1.6rem; width: 1.2rem; height: 1.2rem; }
   }
@@ -52,12 +55,13 @@
     let upMoves = 0;                    // how many separate upward scrolls in this stretch
     let lastUpAt = 0;
     let hideTimer = 0;
+    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     const hide = () => { arrow.classList.remove('is-shown'); window.clearTimeout(hideTimer); };
     const show = () => {
       arrow.classList.add('is-shown');
       window.clearTimeout(hideTimer);
-      hideTimer = window.setTimeout(() => { if (!arrow.matches(':hover')) hide(); }, HIDE_AFTER);
+      hideTimer = window.setTimeout(() => { if (!(mouse && arrow.matches(':hover'))) hide(); }, HIDE_AFTER);
     };
 
     window.addEventListener('scroll', () => {
@@ -83,6 +87,7 @@
     arrow.addEventListener('click', (e) => {
       e.preventDefault();
       hide();
+      arrow.blur();
       const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
     });
