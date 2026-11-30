@@ -16,6 +16,19 @@ const seg = (a: number, b: number) => `clamp(0, calc((var(--p) - ${a}) / ${b - a
 // Same, but the two points can be CSS variables (used where phones have their own timing).
 const segv = (a: string, b: string) => `clamp(0, calc((var(--p) - ${a}) / (${b} - ${a})), 1)`;
 
+// The golden thread, drawn as two fine strands twisted around a gently winding centre line.
+// Units are the thread's own drawing (40 wide, 1000 tall); it is stretched to the page's height.
+const threadCentre = (y: number) => 20 + 10 * Math.sin((2 * Math.PI * y) / 300);
+const threadLine = (twist: number, step = 0.5) => {
+  const pts: string[] = [];
+  for (let y = 0; y <= 1000; y += step) {
+    const x = threadCentre(y) + twist * 0.9 * Math.sin((2 * Math.PI * y) / 2.4);
+    pts.push(`${x.toFixed(2)} ${y}`);
+  }
+  return 'M' + pts.join(' L');
+};
+const thread = { centre: threadLine(0, 4), a: threadLine(1), b: threadLine(-1) };
+
 const explore = [
   { title: 'Treasures', href: '/treasures/', line: 'The things I treasure, and the people who inspire my life and work.' },
   { title: 'Books', href: '/books/', line: 'My books, and where to find them.' },
@@ -119,8 +132,22 @@ const companions = [
 
   <!-- From here a golden thread runs down the page -->
   <div id="thread-wrap" class="relative">
-    <svg class="pointer-events-none absolute left-0 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
-      <path id="thread" d="M20 0 C34 50 6 100 20 150 S34 250 20 300 S6 400 20 450 S34 550 20 600 S6 700 20 750 S34 850 20 900 S20 980 20 1000" fill="none" stroke="#d9ad65" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0" style="filter: drop-shadow(0 0 4px rgb(217 173 101 / .8))" />
+    <!-- The thread: a soft glow, two twisted strands (deep and light gold) and travelling glints of light.
+         It is revealed as you scroll (#thread-reveal), and now and then sways gently (#thread-sway). -->
+    <svg class="pointer-events-none absolute left-0 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 overflow-visible md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <mask id="thread-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="160" height="1000">
+          <rect id="thread-reveal" x="-60" y="0" width="160" height="0" fill="#fff" />
+        </mask>
+      </defs>
+      <g mask="url(#thread-mask)">
+        <g id="thread-sway">
+          <path id="thread-glow" d={thread.centre} fill="none" stroke="#e9c785" stroke-opacity=".3" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter: blur(3px)" />
+          <path d={thread.a} fill="none" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          <path d={thread.b} fill="none" stroke="#efd08e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          <path id="thread-glint" d={thread.centre} fill="none" stroke="#fff4d6" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="0.006 0.094" style="filter: drop-shadow(0 0 4px rgb(255 236 190 / .95)) drop-shadow(0 0 10px rgb(217 173 101 / .8))" />
+        </g>
+      </g>
     </svg>
 
     <!-- ============ 3. THE GOLDEN SHAMROCK ============ -->
@@ -332,7 +359,7 @@ const companions = [
     const bg = document.getElementById('story-bg');
     const after = document.querySelector<HTMLElement>('[data-after-story]');
     const wrap = document.getElementById('thread-wrap');
-    const thread = document.getElementById('thread');
+    const reveal = document.getElementById('thread-reveal');
     let ticking = false;
 
     function update() {
@@ -348,15 +375,48 @@ const companions = [
       }
       if (after && after.getBoundingClientRect().top < mid) colour = after.dataset.bg ?? colour;
       if (bg) bg.style.backgroundColor = colour;
-      if (wrap && thread) {
+      if (wrap && reveal) {
         const r = wrap.getBoundingClientRect();
         const t = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
-        thread.style.strokeDashoffset = `${(1 - t).toFixed(4)}px`;
+        reveal.setAttribute('height', (t * 1000).toFixed(1));
       }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
+
+    // The golden thread's life: light travels slowly down it, its glow breathes,
+    // and every so often it sways a little, like a thread lifted by a breath of air.
+    // Driven here (not by CSS animation) so it also shows on computers set to reduce motion;
+    // it is slow and small, and only runs while the thread is on screen.
+    const sway = document.getElementById('thread-sway');
+    const glint = document.getElementById('thread-glint');
+    const glow = document.getElementById('thread-glow');
+    if (wrap && sway && glint && glow) {
+      let running = false;
+      let start = 0;
+      const SWAY_EVERY = 16000, SWAY_FOR = 6500;
+      const frame = (now: number) => {
+        if (!running) return;
+        if (!start) start = now;
+        const ms = now - start;
+        glint.style.strokeDashoffset = `${(-(ms / 9000) % 1 * 0.1).toFixed(5)}px`;
+        glow.setAttribute('stroke-opacity', (0.26 + 0.12 * Math.sin(ms / 1400)).toFixed(3));
+        const k = ms % SWAY_EVERY;
+        let x = 0;
+        if (k < SWAY_FOR) {
+          const u = k / SWAY_FOR;
+          const amp = window.innerWidth >= 768 ? 14 : 12; // in drawing units: about 14px on a computer, 4px on a phone
+          x = amp * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u);
+        }
+        sway.setAttribute('transform', `translate(${x.toFixed(2)} 0)`);
+        requestAnimationFrame(frame);
+      };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !running) { running = true; requestAnimationFrame(frame); }
+        else if (!e.isIntersecting) running = false;
+      }).observe(wrap);
+    }
   </script>
 </BaseLayout>
