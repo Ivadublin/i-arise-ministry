@@ -433,12 +433,12 @@ const companions = [
       }
       if (after && after.getBoundingClientRect().top < mid) colour = after.dataset.bg ?? colour;
       if (bg) bg.style.backgroundColor = colour;
-      if (wrap && slide) {
-        const r = wrap.getBoundingClientRect();
-        const t = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
-        // Slide the whole thread down: its end sits t of the way down the thread's area.
+      if (threadSvg && slide) {
+        // Pull the thread down so that its end (the gold loop) stays about 3/4 of the way down
+        // the screen while reading, never down at the bottom edge.
+        const sv = threadSvg.getBoundingClientRect();
+        const t = Math.min(1, Math.max(0, (vh * 0.75 - sv.top) / Math.max(1, sv.height)));
         slide.setAttribute('transform', `translate(0 ${((t - 1) * 1000).toFixed(1)})`);
-
       }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
