@@ -18,11 +18,11 @@ const segv = (a: string, b: string) => `clamp(0, calc((var(--p) - ${a}) / (${b} 
 
 // The golden thread, drawn as two fine strands twisted around a gently winding centre line.
 // Units are the thread's own drawing (40 wide, 1000 tall); it is stretched to the page's height.
-const threadCentre = (y: number) => 20 + 10 * Math.sin((2 * Math.PI * y) / 300);
+const threadCentre = (y: number) => 20 + 10 * Math.sin((2 * Math.PI * y) / 300) * Math.min(1, (1000 - y) / 40);
 const threadLine = (twist: number, step = 0.5) => {
   const pts: string[] = [];
   for (let y = 0; y <= 1000; y += step) {
-    const x = threadCentre(y) + twist * 0.9 * Math.sin((2 * Math.PI * y) / 2.4);
+    const x = threadCentre(y) + twist * 0.9 * Math.sin((2 * Math.PI * y) / 2.4) * Math.min(1, (1000 - y) / 6);
     pts.push(`${x.toFixed(2)} ${y}`);
   }
   return 'M' + pts.join(' L');
@@ -134,7 +134,7 @@ const companions = [
   <div id="thread-wrap" class="relative">
     <!-- The thread: a soft glow, two twisted strands (deep and light gold) and travelling glints of light.
          It is revealed as you scroll (#thread-reveal), and now and then sways gently (#thread-sway). -->
-    <svg class="pointer-events-none absolute left-0 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 overflow-visible md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+    <svg class="pointer-events-none absolute left-1.5 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 overflow-visible md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <mask id="thread-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="160" height="1000">
           <rect id="thread-reveal" x="-60" y="0" width="160" height="0" fill="#fff" />
@@ -149,6 +149,19 @@ const companions = [
         </g>
       </g>
     </svg>
+    <!-- The end of the thread: a small golden ring with a sparkle, as in Iva's illustration in
+         The Year of Celebrations, so it isn't just cut off. Kept in its own little drawing so the ring stays round. -->
+    <div id="thread-end" class="pointer-events-none absolute left-[12px] z-0 opacity-0 transition-opacity duration-700 md:left-1/2" style="top: calc(100% - 40svh - 3px)" aria-hidden="true">
+      <svg class="h-[19px] w-[19px] -translate-x-1/2 overflow-visible md:h-7 md:w-7" viewBox="-14 -3 28 28">
+        <circle cx="0" cy="9" r="8" fill="#e9c785" fill-opacity=".35" style="filter: blur(3px)" />
+        <path d="M0 -3 V2.4" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="0" cy="8.5" r="6" fill="none" stroke="#b8862f" stroke-width="2.4" />
+        <path d="M-4.4 5 A6 6 0 0 1 3.2 3.4" fill="none" stroke="#f6dfa6" stroke-width="1.1" stroke-linecap="round" />
+        <g id="thread-sparkle" transform="translate(5.2 10.6)" style="filter: drop-shadow(0 0 3px rgb(255 236 190 / .95)) drop-shadow(0 0 7px rgb(217 173 101 / .8))">
+          <path d="M0 -7 L1 -1 L7 0 L1 1 L0 7 L-1 1 L-7 0 L-1 -1 Z" fill="#fff8e4" />
+        </g>
+      </svg>
+    </div>
 
     <!-- ============ 3. THE GOLDEN SHAMROCK ============ -->
     <StoryChapter id="gold" bg="#1b2440" tone="dark" side="right" number="II" eyebrow="The golden thread" title="Ireland is covered in gold">
@@ -360,6 +373,7 @@ const companions = [
     const after = document.querySelector<HTMLElement>('[data-after-story]');
     const wrap = document.getElementById('thread-wrap');
     const reveal = document.getElementById('thread-reveal');
+    const threadEnd = document.getElementById('thread-end');
     let ticking = false;
 
     function update() {
@@ -379,6 +393,7 @@ const companions = [
         const r = wrap.getBoundingClientRect();
         const t = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
         reveal.setAttribute('height', (t * 1000).toFixed(1));
+        threadEnd?.classList.toggle('opacity-100', t > 0.995);
       }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
@@ -393,6 +408,7 @@ const companions = [
     const sway = document.getElementById('thread-sway');
     const glint = document.getElementById('thread-glint');
     const glow = document.getElementById('thread-glow');
+    const sparkle = document.getElementById('thread-sparkle');
     if (wrap && sway && glint && glow) {
       let running = false;
       let start = 0;
@@ -411,6 +427,14 @@ const companions = [
           x = amp * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u);
         }
         sway.setAttribute('transform', `translate(${x.toFixed(2)} 0)`);
+        if (threadEnd) {
+          const unit = (sway.closest('svg')?.getBoundingClientRect().width ?? 40) / 40; // px per drawing unit
+          threadEnd.style.transform = `translateX(${(x * unit).toFixed(2)}px)`;
+        }
+        if (sparkle) {
+          const tw = 0.75 + 0.25 * Math.sin(ms / 650);
+          sparkle.setAttribute('transform', `translate(5.2 10.6) scale(${tw.toFixed(3)}) rotate(${(ms / 220 % 360).toFixed(1)})`);
+        }
         requestAnimationFrame(frame);
       };
       new IntersectionObserver(([e]) => {
