@@ -139,6 +139,11 @@ const companions = [
          the loop is added by the script below so it stays round however tall the page is. -->
     <svg class="pointer-events-none absolute left-1.5 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 overflow-visible md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
+        <radialGradient id="thread-loop-light" cx=".42" cy=".38" r=".7">
+          <stop offset="0" stop-color="#fff6dc" />
+          <stop offset=".45" stop-color="#f0cf85" />
+          <stop offset="1" stop-color="#c9973e" />
+        </radialGradient>
         <mask id="thread-mask" maskUnits="userSpaceOnUse" x="-60" y="0" width="160" height="1400">
           <rect id="thread-clip" x="-60" y="0" width="160" height="1000" fill="#fff" />
         </mask>
@@ -146,9 +151,11 @@ const companions = [
       <g mask="url(#thread-mask)">
        <g id="thread-slide">
         <g id="thread-sway">
+          <path id="thread-loop-fill" d="" fill="url(#thread-loop-light)" stroke="none" />
           <path id="thread-glow" data-twist="0" d={thread.centre} fill="none" stroke="#e9c785" stroke-opacity=".3" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter: blur(3px)" />
           <path data-twist="1" d={thread.a} fill="none" stroke="#b8862f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
           <path data-twist="-1" d={thread.b} fill="none" stroke="#efd08e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          <path id="thread-loop-shine" d="" fill="#fffaea" stroke="none" style="filter: drop-shadow(0 0 3px rgb(255 236 190 / .95)) drop-shadow(0 0 6px rgb(217 173 101 / .8))" />
           <path id="thread-glint" data-twist="0" d={thread.centre} fill="none" stroke="#fff4d6" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="0.006 0.094" style="filter: drop-shadow(0 0 4px rgb(255 236 190 / .95)) drop-shadow(0 0 10px rgb(217 173 101 / .8))" />
         </g>
        </g>
@@ -367,6 +374,8 @@ const companions = [
     const slide = document.getElementById('thread-slide');
     const threadSvg = document.getElementById('thread-sway')?.closest('svg');
     const threadClip = document.getElementById('thread-clip');
+    const loopFill = document.getElementById('thread-loop-fill');
+    const loopShine = document.getElementById('thread-loop-shine');
     const threadPaths = Array.from(document.querySelectorAll<SVGPathElement>('#thread-sway path[data-twist]'));
     threadPaths.forEach((p) => { p.dataset.base = p.getAttribute('d') ?? ''; });
     // The loop at the thread's end: the very same strands carry on, run down a little and curl once round.
@@ -395,6 +404,15 @@ const companions = [
         }
         p.setAttribute('d', `${p.dataset.base} L${pts.join(' L')}`);
       }
+      // Fill the loop with golden light, and put a small point of light on its right, as in the illustration.
+      const toU = (x: number, y: number) => `${(20 + x / ux).toFixed(3)} ${(1000 + y / uy).toFixed(3)}`;
+      const cy = stem + r;
+      const fill: string[] = [];
+      for (let i = 0; i <= 64; i++) { const a = (i / 64) * 2 * Math.PI; fill.push(toU(r * Math.cos(a), cy + r * Math.sin(a))); }
+      loopFill?.setAttribute('d', `M${fill.join(' L')} Z`);
+      const sx = r * 0.82, sy = cy + r * 0.45, big = small ? 3.2 : 4.2, thin = 0.6;
+      const star = [[0, -big], [thin, -thin], [big, 0], [thin, thin], [0, big], [-thin, thin], [-big, 0], [-thin, -thin]];
+      loopShine?.setAttribute('d', `M${star.map(([x, y]) => toU(sx + x, sy + y)).join(' L')} Z`);
       threadClip?.setAttribute('height', (1000 + (stem + 2 * r + 12) / uy).toFixed(2));
     }
     shapeLoop();
