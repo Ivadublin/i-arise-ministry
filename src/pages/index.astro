@@ -134,7 +134,7 @@ const companions = [
   <!-- From here a golden thread runs down the page -->
   <div id="thread-wrap" class="relative">
     <!-- The thread: a soft glow, two twisted strands (deep and light gold) and travelling glints of light.
-         It is pulled down as you scroll (see below), and now and then sways gently (#thread-sway).
+         It is pulled down as you scroll (see below), and swings gently like a hanging thread (#thread-sway).
          At its end the same strands curl round into a small loop, as in Iva's illustration in The Year of Celebrations;
          the loop is added by the script below so it stays round however tall the page is.
          How it is pulled down: the browser itself holds the thread's end about 3/4 down the screen while you scroll
@@ -456,22 +456,49 @@ const companions = [
     if (wrap && sway && glint && glow) {
       let running = false;
       let start = 0;
-      const SWAY_EVERY = 16000, SWAY_FOR = 6500;
+      let last = 0;
+      // A hanging thread: it swings from the top like a pendulum, the end (the gold loop) moving most.
+      // Scrolling gives it a gentle push sideways; when scrolling stops it swings back softly a few
+      // times and comes to rest. At rest it keeps a very slow, tiny sway so it never looks frozen.
+      let swing = 0, speed = 0;               // the end's sideways offset (px) and its speed (px/s)
+      let lastY = window.scrollY;
+      let scrollSpeed = 0;                    // smoothed scrolling speed (px/s)
+      const PERIOD = 2.2;                     // seconds for one natural swing
+      const w0 = (2 * Math.PI) / PERIOD, DAMP = 0.22;
       const frame = (now: number) => {
         if (!running) return;
-        if (!start) start = now;
+        if (!start) { start = now; last = now; }
         const ms = now - start;
+        const dt = Math.min(0.05, (now - last) / 1000) || 0.016;
+        last = now;
         glint.style.strokeDashoffset = `${(-(ms / 9000) % 1 * 0.1).toFixed(5)}px`;
         glow.setAttribute('stroke-opacity', (0.26 + 0.12 * Math.sin(ms / 1400)).toFixed(3));
-        const k = ms % SWAY_EVERY;
-        let x = 0;
-        if (k < SWAY_FOR) {
-          const u = k / SWAY_FOR;
-          const amp = window.innerWidth >= 768 ? 14 : 12; // in drawing units: about 14px on a computer, 4px on a phone
-          x = amp * Math.sin(2 * Math.PI * u) * Math.sin(Math.PI * u);
-        }
-        sway.setAttribute('transform', `translate(${x.toFixed(2)} 0)`);
 
+        // how fast the page is being scrolled, smoothed so it feels soft
+        const y = window.scrollY;
+        const v = (y - lastY) / dt;
+        lastY = y;
+        scrollSpeed += (v - scrollSpeed) * Math.min(1, dt * 6);
+
+        // where the thread would like to hang: a slow breath, plus a lean while scrolling
+        // (the side it leans to drifts slowly, like moving air)
+        const big = window.innerWidth >= 768;
+        const reach = big ? 12 : 6;
+        const breath = (big ? 2.2 : 1.2) * Math.sin(ms / 2600);
+        const lean = Math.max(-1, Math.min(1, Math.abs(scrollSpeed) / 1400)) * reach * Math.sin(ms / 5200 + 0.8);
+        const target = breath + lean;
+        // a soft spring towards it, so it swings and settles naturally
+        speed += (-w0 * w0 * (swing - target) - 2 * DAMP * w0 * speed) * dt;
+        swing += speed * dt;
+
+        // swing from the top of the visible thread: nothing moves where it enters the screen, the end moves most
+        const sv = threadSvg?.getBoundingClientRect();
+        if (sv && sv.height) {
+          const ux = sv.width / 40, uy = sv.height / 1000;
+          const yTop = Math.max(0, -sv.top / uy);                  // drawing units hidden above the screen
+          const k = swing / ux / Math.max(1, 1000 - yTop);         // sideways lean per unit down
+          sway.setAttribute('transform', `matrix(1 0 ${k.toFixed(6)} 1 ${(-k * yTop).toFixed(4)} 0)`);
+        }
         requestAnimationFrame(frame);
       };
       new IntersectionObserver(([e]) => {
