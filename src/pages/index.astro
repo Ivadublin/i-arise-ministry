@@ -134,10 +134,16 @@ const companions = [
   <!-- From here a golden thread runs down the page -->
   <div id="thread-wrap" class="relative">
     <!-- The thread: a soft glow, two twisted strands (deep and light gold) and travelling glints of light.
-         It slides down as you scroll, as if pulled (#thread-slide), and now and then sways gently (#thread-sway).
+         It is pulled down as you scroll (see below), and now and then sways gently (#thread-sway).
          At its end the same strands curl round into a small loop, as in Iva's illustration in The Year of Celebrations;
-         the loop is added by the script below so it stays round however tall the page is. -->
-    <svg class="pointer-events-none absolute left-1.5 top-[40svh] bottom-[40svh] z-0 h-[calc(100%-80svh)] w-3 overflow-visible md:left-1/2 md:w-10 md:-translate-x-1/2" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+         the loop is added by the script below so it stays round however tall the page is.
+         How it is pulled down: the browser itself holds the thread's end about 3/4 down the screen while you scroll
+         (a "sticky" holder inside a track twice the thread's height; the track's top half is clipped away), so the end
+         glides perfectly steadily instead of being chased by a script. Before the thread starts it is hidden above its
+         start; once fully pulled out it simply scrolls away with the page. 48px is room below for the loop. -->
+    <div class="pointer-events-none absolute left-[12px] z-0 flex w-24 -translate-x-1/2 flex-col md:left-1/2" style="top: calc(120svh - 100%); bottom: calc(40svh - 48px); clip-path: inset(calc((100% - 48px) / 2) 0 0 0);" aria-hidden="true">
+     <div class="sticky mt-auto flex justify-center" style="bottom: calc(25vh - 48px); height: calc((100% + 48px) / 2);">
+    <svg class="h-[calc(100%-48px)] w-3 shrink-0 overflow-visible md:w-10" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <radialGradient id="thread-loop-light" cx=".42" cy=".38" r=".7">
           <stop offset="0" stop-color="#fff6dc" />
@@ -161,6 +167,8 @@ const companions = [
        </g>
       </g>
     </svg>
+     </div>
+    </div>
 
     <!-- ============ 3. THE GOLDEN SHAMROCK ============ -->
     <StoryChapter id="gold" bg="#1b2440" tone="dark" side="right" number="II" eyebrow="The golden thread" title="Ireland is covered in gold">
@@ -371,7 +379,6 @@ const companions = [
     const bg = document.getElementById('story-bg');
     const after = document.querySelector<HTMLElement>('[data-after-story]');
     const wrap = document.getElementById('thread-wrap');
-    const slide = document.getElementById('thread-slide');
     const threadSvg = document.getElementById('thread-sway')?.closest('svg');
     const threadClip = document.getElementById('thread-clip');
     const loopFill = document.getElementById('thread-loop-fill');
@@ -433,13 +440,6 @@ const companions = [
       }
       if (after && after.getBoundingClientRect().top < mid) colour = after.dataset.bg ?? colour;
       if (bg) bg.style.backgroundColor = colour;
-      if (threadSvg && slide) {
-        // Pull the thread down so that its end (the gold loop) stays about 3/4 of the way down
-        // the screen while reading, never down at the bottom edge.
-        const sv = threadSvg.getBoundingClientRect();
-        const t = Math.min(1, Math.max(0, (vh * 0.75 - sv.top) / Math.max(1, sv.height)));
-        slide.setAttribute('transform', `translate(0 ${((t - 1) * 1000).toFixed(1)})`);
-      }
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', onScroll, { passive: true });
