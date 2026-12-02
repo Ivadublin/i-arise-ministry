@@ -62,6 +62,12 @@ Iva often sends changes as screenshots with notes, or as a Word document with ne
 
 ## Still open
 
+**Next jobs Iva has asked for (as of 2 December 2026):**
+- Google Search Console: set it up with Iva (she signs in to Google in the browser pane; verify the domain through Cloudflare DNS, asking her before any DNS change; submit `https://iarise.ie/sitemap-index.xml`).
+- Colouring books for sale: two PDFs on Iva's Desktop, in the folder "Iva books - 2021 & 2025 & 2026" ("Colouring book - Book 1.pdf", about 10 pages; "Colouring book - Book 2.pdf", about 9 pages). Plan: Stripe payment, then a private download link per purchase (she leans to one download each); free copies through Stripe 100%-off promotion codes; a "personal and family use" note. Still needed from her: prices, whether to sell a set, and her own Stripe account. She pastes any keys into Cloudflare herself; never handle them. Never put the PDFs in `public/`.
+- Ticket Tailor: an online event on 12 December 2026. She may use a custom domain such as `tickets.iarise.ie` (a paid Ticket Tailor add-on). Ticket Tailor gives a CNAME record to add in Cloudflare DNS, set to "DNS only"; ask her before adding it. Then maybe a "Book your place" button on the right page of the site.
+- Optional idea, not yet answered: on the Vision page, link "Love the Lord Your God" to the Courses page.
+
 - LinkedIn link
 - Dates for upcoming retreats and courses; how spiritual direction sessions work
 - Which roles on the About page are still current
