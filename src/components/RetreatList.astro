@@ -59,7 +59,6 @@ const formatLabel = { 'in-person': 'In person', online: 'Online', hybrid: 'In pe
             <svg class="absolute inset-0 hidden h-full w-full md:block">
               {nightStars(true).map((st) => <circle cx={`${st.x}%`} cy={`${st.y}%`} r={st.r} fill="#fff" class="anim-twinkle" style={`animation-delay:${st.d}s`} />)}
             </svg>
-            <svg viewBox="266 40 56 72" class="absolute right-4 top-3 w-8 md:right-14 md:top-8 md:w-14"><path d="M300 80 a34 34 0 1 0 22 60 a28 28 0 1 1 -22 -60Z" transform="translate(0 -40)" fill="#f8f1e8" /></svg>
             <svg viewBox="0 0 800 60" preserveAspectRatio="none" class="absolute inset-x-0 bottom-0 h-12 w-full md:h-16"><path d="M0 40 C160 5 280 32 400 18 S640 -2 800 32 V60 H0Z" fill="#1a2236" /></svg>
           </div>
           <div class="relative max-w-2xl">
