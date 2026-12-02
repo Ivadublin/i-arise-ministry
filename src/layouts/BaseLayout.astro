@@ -39,7 +39,37 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <script is:inline>document.documentElement.classList.add('js');</script>
     <!-- Cloudflare Web Analytics: counts visits without cookies or personal data (see the privacy page).
          The token is public; it only tells Cloudflare which site the visits belong to. -->
-    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "54a4f92b34bc43899b41d0dc07d43f16"}'></script>
+    <!-- "Don't count me": Iva opens iarise.ie/?count=off once on each of her own devices, and that
+         browser stops being counted (remembered on the device only). ?count=on undoes it. -->
+    <script is:inline>
+      (function () {
+        var KEY = 'iarise-dont-count', p = new URLSearchParams(location.search), set = p.get('count'), off = false, note = '';
+        try {
+          if (set === 'off') { localStorage.setItem(KEY, '1'); note = 'Your visits on this device will no longer be counted.'; }
+          if (set === 'on') { localStorage.removeItem(KEY); note = 'Your visits on this device are counted again.'; }
+          off = localStorage.getItem(KEY) === '1';
+        } catch (e) {}
+        if (set === 'off' || set === 'on') {
+          p.delete('count');
+          var q = p.toString();
+          history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+          if (note) addEventListener('DOMContentLoaded', function () {
+            var d = document.createElement('div');
+            d.textContent = note;
+            d.setAttribute('role', 'status');
+            d.style.cssText = 'position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:60;max-width:90vw;padding:.75rem 1.1rem;border-radius:.75rem;background:#202b44;color:#f8f1e8;font:1rem/1.4 "Alegreya Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0 / .25);text-align:center';
+            document.body.appendChild(d);
+            setTimeout(function () { d.remove(); }, 6000);
+          });
+        }
+        if (off) return;
+        var s = document.createElement('script');
+        s.defer = true;
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.setAttribute('data-cf-beacon', '{"token": "54a4f92b34bc43899b41d0dc07d43f16"}');
+        document.head.appendChild(s);
+      })();
+    </script>
   </head>
   <body id="top" class="min-h-screen flex flex-col">
     <a
