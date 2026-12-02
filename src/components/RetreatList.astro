@@ -3,15 +3,24 @@
  * Lists upcoming, published retreats. Shows a gentle empty state when none
  * are scheduled. Data comes only from src/content/retreats/.
  */
-import { getCollection } from 'astro:content';
-interface Props { limit?: number; }
-const { limit } = Astro.props;
+import { getCollection, render } from 'astro:content';
+interface Props {
+  limit?: number;
+  /** 'retreat' (default) or 'event'. Events show nothing at all when none are coming up. */
+  kind?: 'retreat' | 'event';
+  /** Shown above the list; for events the heading disappears with the last event. */
+  heading?: string;
+}
+const { limit, kind = 'retreat', heading } = Astro.props;
+const showEmpty = kind === 'retreat';
 
 const now = new Date();
-const all = await getCollection('retreats', ({ data }) => !data.draft && (data.end ?? data.start) >= now);
-const upcoming = all.sort((a, b) => a.data.start.getTime() - b.data.start.getTime()).slice(0, limit ?? all.length);
+const all = await getCollection('retreats', ({ data }) => !data.draft && data.kind === kind && (data.end ?? data.start) >= now);
+const sorted = all.sort((a, b) => a.data.start.getTime() - b.data.start.getTime()).slice(0, limit ?? all.length);
+// Iva's own description (the Markdown text) is shown when there is one.
+const upcoming = await Promise.all(sorted.map(async (entry) => ({ ...entry, Content: entry.body?.trim() ? (await render(entry)).Content : null })));
 
-const fmt = new Intl.DateTimeFormat('en-IE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = new Intl.DateTimeFormat('en-IE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Dublin' });
 const statusLabel: Record<string, string> = {
   open: 'Booking open',
   'few-places': 'A few places left',
@@ -21,16 +30,22 @@ const statusLabel: Record<string, string> = {
 };
 const formatLabel = { 'in-person': 'In person', online: 'Online', hybrid: 'In person and online' };
 ---
-{upcoming.length > 0 ? (
-  <ul class="divide-y divide-midnight/15 border-y border-midnight/15">
-    {upcoming.map(({ data }) => (
-      <li class="grid gap-3 py-8 md:grid-cols-[12rem_1fr_auto] md:items-baseline md:gap-8">
+<div data-retreat-block hidden={!showEmpty && upcoming.length === 0}>
+{heading && <h2 class="text-4xl text-midnight">{heading}</h2>}
+<div class={heading ? 'mt-8' : undefined}>
+{upcoming.length > 0 && (
+  <ul class="divide-y divide-midnight/15 border-y border-midnight/15" data-retreat-list>
+    {upcoming.map(({ data, Content }) => (
+      <li data-ends={(data.end ?? data.start).toISOString()} class="grid gap-3 py-8 md:grid-cols-[12rem_1fr_auto] md:items-baseline md:gap-8">
         <p class="eyebrow text-restoration-deep">
           <time datetime={data.start.toISOString()}>{fmt.format(data.start)}</time>
         </p>
         <div>
           <h3 class="text-3xl">{data.title}</h3>
-          <p class="mt-2 text-ink-soft">{data.summary}</p>
+          {Content
+            ? <div class="prose-page mt-3 max-w-2xl"><Content /></div>
+            : <p class="mt-2 text-ink-soft">{data.summary}</p>}
+          {data.timeNote && <p class="mt-3 text-ink-soft">{data.timeNote}</p>}
           <p class="mt-3 text-sm text-ink-soft">
             {formatLabel[data.format]}{data.location && ` · ${data.location}`} · Led by {data.leader}
           </p>
@@ -38,16 +53,34 @@ const formatLabel = { 'in-person': 'In person', online: 'Online', hybrid: 'In pe
         <div class="flex flex-col items-start gap-2 md:items-end">
           <span class="text-sm font-medium text-sage">{statusLabel[data.status]}</span>
           {data.registrationUrl && data.status !== 'closed' && data.status !== 'full' && (
-            <a href={data.registrationUrl} class="btn btn-ghost">Register<span class="sr-only"> for {data.title}</span></a>
+            <a href={data.registrationUrl} class="btn btn-ghost">Book your place<span class="sr-only"> for {data.title}</span></a>
           )}
         </div>
       </li>
     ))}
   </ul>
-) : (
-  <div class="rounded-2xl border border-midnight/15 bg-white/50 px-6 py-10 text-center md:px-12">
+)}
+{showEmpty && <div data-retreat-empty hidden={upcoming.length > 0} class="rounded-2xl border border-midnight/15 bg-white/50 px-6 py-10 text-center md:px-12">
     <p class="font-display text-3xl">No retreats are scheduled just now.</p>
     <p class="mx-auto mt-3 max-w-md text-ink-soft">New dates are coming soon.</p>
     <a href="#contact" class="link mt-5 inline-block font-medium">Ask about a retreat</a>
-  </div>
-)}
+</div>}
+</div>
+</div>
+
+<script>
+  // The site is rebuilt only when something changes, so hide events that have
+  // finished since. Retreats then show the "no retreats" note; events vanish.
+  const now = Date.now();
+  document.querySelectorAll<HTMLElement>('[data-ends]').forEach((li) => {
+    if (new Date(li.dataset.ends!).getTime() < now) li.remove();
+  });
+  document.querySelectorAll<HTMLElement>('[data-retreat-block]').forEach((block) => {
+    const list = block.querySelector('[data-retreat-list]');
+    if (!list || list.children.length) return;
+    list.remove();
+    const empty = block.querySelector<HTMLElement>('[data-retreat-empty]');
+    if (empty) empty.removeAttribute('hidden');
+    else block.hidden = true;
+  });
+</script>

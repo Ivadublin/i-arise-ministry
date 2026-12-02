@@ -11,6 +11,7 @@ const retreats = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/retreats' }),
   schema: z.object({
     title: z.string(),
+    kind: z.enum(['retreat', 'event']).default('retreat'), // events show in their own section above retreats
     summary: z.string(),
     start: z.coerce.date(),
     end: z.coerce.date().optional(),
