@@ -26,6 +26,7 @@
   --color-gold: #d9ad65;
   --color-sage: #426668;
   --color-midnight: #202b44;
+  --color-dusk: #2a3c69; /* between midnight and contemplative; the golden shamrock box on Treasures */
 
   /* Accessible working shades derived from the palette */
   --color-restoration-deep: #a8403f; /* 5.4:1 on ivory, 6.0:1 under white text */
