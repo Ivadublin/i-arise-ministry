@@ -7,12 +7,16 @@
  */
 import type { ImageMetadata } from 'astro';
 import station7 from '../assets/videos/2faupc5YiHc.jpg';
+// a frame showing only Iva (YouTube's own preview picture also shows another person)
+import station11 from '../assets/videos/qm5S34EF3sQ.jpg';
 
 export type Video = {
   id: string;
   title: string;
   source: string;
   poster: ImageMetadata;
+  /** Views on YouTube, written by hand and rounded down so it stays true (checked 4 Dec 2026). */
+  views?: string;
 };
 
 export const videos: Video[] = [
@@ -21,5 +25,13 @@ export const videos: Video[] = [
     title: 'The Seventh Station: Hope for the Lost',
     source: 'Moments of Hope series, Centre for Applied Carmelite Spirituality (CACS), Oxford',
     poster: station7,
+    views: 'Almost 50,000 views on YouTube',
+  },
+  {
+    id: 'qm5S34EF3sQ',
+    title: 'The Eleventh Station: Hope Vindicated When Love Conquers',
+    source: 'Moments of Hope series, Centre for Applied Carmelite Spirituality (CACS), Oxford',
+    poster: station11,
+    views: 'Over 1,200 views on YouTube',
   },
 ];

@@ -24,6 +24,7 @@ const { video } = Astro.props;
   <figcaption class="mt-4">
     <span class="block font-display text-2xl text-midnight">{video.title}</span>
     <span class="mt-1 block text-ink-soft">{video.source}</span>
+    {video.views && <span class="mt-2 inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-gold-deep"><svg viewBox="0 0 24 24" class="h-4 w-4 fill-current" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.3 1.5 12c1.2 2.7 5 7 10.5 7s9.3-4.3 10.5-7C21.3 9.3 17.5 5 12 5zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>{video.views}</span>}
   </figcaption>
 </figure>
 
