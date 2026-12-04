@@ -17,6 +17,7 @@
  * (STRIPE_SECRET_KEY) that Iva added herself; it is never in the code.
  * Orders are kept in the same KV storage as order:<Stripe session id>, with only the book
  * and the download times: no names, emails or card details (Stripe keeps those).
+ * After a paid order, Stripe is asked to email the buyer a receipt (see sendReceipt).
  */
 
 /** The parts of Cloudflare's KV storage used here. */
@@ -91,7 +92,7 @@ async function buy(request: Request, env: Env, url: URL): Promise<Response> {
     allow_promotion_codes: 'true',
     'metadata[item]': id,
     'payment_intent_data[description]': item.name,
-    'custom_text[submit][message]': 'For personal and family use only. Please don’t share it with others. No reproduction allowed. Straight after paying, you will be taken to your download page.',
+    'custom_text[submit][message]': 'For personal and family use only. Please don’t share it with others. No reproduction allowed. By paying, you agree that your download is available straight away, and that you lose your right to cancel once the download starts. Straight after paying, you will be taken to your download page.',
     success_url: `${url.origin}/colouring-books/download/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${url.origin}/books/#colouring-${item.books[0]}`,
   });
@@ -112,14 +113,33 @@ async function loadOrder(env: Env, sessionId: string): Promise<Order | 'unpaid' 
   if (!/^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(sessionId) || !env.STRIPE_SECRET_KEY) return null;
   const saved = await env.SHOP.get<Order>(`order:${sessionId}`, 'json');
   if (saved) return saved;
-  const s = await stripe(env, 'GET', `/v1/checkout/sessions/${sessionId}`);
+  const s = await stripe(env, 'GET', `/v1/checkout/sessions/${sessionId}?expand[]=payment_intent`);
   if (!s.id) return null;
   if (s.status !== 'complete' || !['paid', 'no_payment_required'].includes(s.payment_status)) return 'unpaid';
   const item = s.metadata?.item;
   if (!ITEMS[item]) return null;
   const order: Order = { item, created: s.created, downloads: {} };
   await env.SHOP.put(`order:${sessionId}`, JSON.stringify(order));
+  await sendReceipt(env, s);
   return order;
+}
+
+/**
+ * Asks Stripe to email the buyer a receipt, for colouring book payments only.
+ * Stripe's account-wide "Successful payments" emails stay off, so Ticket Tailor buyers
+ * get no extra email (Iva's wish). Free orders (100%-off codes) have no payment, so no receipt.
+ * Runs once, the first time a paid order is seen. Needs Charges: Write on the Stripe key.
+ */
+async function sendReceipt(env: Env, s: any): Promise<void> {
+  const email = s.customer_details?.email;
+  const charge = s.payment_intent?.latest_charge;
+  if (!email || typeof charge !== 'string' || !(s.amount_total > 0)) return;
+  try {
+    const res = await stripe(env, 'POST', `/v1/charges/${charge}`, new URLSearchParams({ receipt_email: email }));
+    if (res.error) console.error('Receipt not sent:', res.error.message);
+  } catch (err) {
+    console.error('Receipt not sent:', err);
+  }
 }
 
 function summary(order: Order) {
