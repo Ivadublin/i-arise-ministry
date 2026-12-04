@@ -14,9 +14,9 @@ const email = contact.email;
 
     <div data-state="ok" hidden>
       <p class="text-2xl font-display text-midnight">Thank you for your order!</p>
-      <p class="mt-4">Your colouring book is ready to download. You can download each book 3 times, until <strong data-expires></strong>. Save this page as a bookmark in case you need it again.</p>
+      <p class="mt-4">Your colouring book is ready to download. Your download link works until <strong data-expires></strong>.</p>
       <ul class="mt-8 space-y-4" data-books></ul>
-      <p class="mt-8 rounded-2xl bg-parchment p-5 text-base">These colouring books are for personal and family use. You are welcome to print as many pages as you like for your own family. Please don’t share or sell the file.</p>
+      <p class="mt-8 rounded-2xl bg-parchment p-5 text-base">These colouring books are for personal and family use only. You are welcome to print the pages for your own family. No reproduction allowed: please don’t share or sell the file.</p>
       <p class="mt-6 text-base">If anything doesn’t work, email me at <a href={`mailto:${email}`}>{email}</a>.</p>
     </div>
 
@@ -26,7 +26,7 @@ const email = contact.email;
     </div>
 
     <div data-state="expired" hidden>
-      <p>This download link has expired. Each order can be downloaded for 7 days.</p>
+      <p>This download link has expired.</p>
       <p class="mt-4">If you still need your colouring book, email me at <a href={`mailto:${email}`}>{email}</a>.</p>
     </div>
 
@@ -74,10 +74,14 @@ const email = contact.email;
         title.textContent = b.title;
         const left = document.createElement('p');
         left.className = 'text-sm';
-        left.textContent = b.left === 0
-          ? `You have used all 3 downloads. If you need it again, email me at ${email}.`
-          : `${b.left} download${b.left === 1 ? '' : 's'} left`;
-        text.append(title, left);
+        // the number of downloads left is not shown (Iva: only for us to know)
+        text.append(title);
+        if (b.left === 0) {
+          const left = document.createElement('p');
+          left.className = 'text-sm';
+          left.textContent = `This book has already been downloaded. If you need it again, email me at ${email}.`;
+          text.append(left);
+        }
         li.append(text);
         if (b.left > 0) {
           const a = document.createElement('a');

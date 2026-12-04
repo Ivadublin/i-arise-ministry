@@ -9,7 +9,8 @@
  *  2. After paying, Stripe sends them to /colouring-books/download/?session_id=...
  *     That page asks /api/order whether the order is paid and shows the download buttons.
  *  3. Each button goes to /api/download, which counts the download and sends the PDF.
- *     Each book can be downloaded 3 times within 7 days of buying.
+ *     Each book can be downloaded 3 times within 7 days of buying. Buyers are not told the
+ *     number (Iva's wish, so it isn't shared around); they only see the end date.
  *
  * The PDFs are kept in Cloudflare KV storage (keys file:veronica and file:celebrations),
  * never in the public site or in the code. The Stripe secret key is a Cloudflare secret
@@ -86,11 +87,11 @@ async function buy(request: Request, env: Env, url: URL): Promise<Response> {
     'line_items[0][price_data][currency]': 'eur',
     'line_items[0][price_data][unit_amount]': String(item.cents),
     'line_items[0][price_data][product_data][name]': item.name,
-    'line_items[0][price_data][product_data][description]': 'A printable PDF to download. For personal and family use.',
+    'line_items[0][price_data][product_data][description]': 'A printable PDF to download. For personal and family use only. Please don’t share it with others. No reproduction allowed.',
     allow_promotion_codes: 'true',
     'metadata[item]': id,
     'payment_intent_data[description]': item.name,
-    'custom_text[submit][message]': 'For personal and family use. Straight after paying, you will be taken to your download page.',
+    'custom_text[submit][message]': 'For personal and family use only. Please don’t share it with others. No reproduction allowed. Straight after paying, you will be taken to your download page.',
     success_url: `${url.origin}/colouring-books/download/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${url.origin}/books/#colouring-${item.books[0]}`,
   });
