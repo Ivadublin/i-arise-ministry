@@ -1,0 +1,43 @@
+---
+/**
+ * A YouTube video that plays on the page, without leaving the site.
+ * Until someone presses play it is only a picture saved on this site, so YouTube is not
+ * contacted and can't set cookies. Pressing play swaps in YouTube's privacy-enhanced
+ * player (youtube-nocookie.com). The privacy page says so; keep it in step.
+ */
+import { Image } from 'astro:assets';
+import type { Video } from '../data/videos';
+interface Props { video: Video; }
+const { video } = Astro.props;
+---
+<figure class="video">
+  <div class="relative aspect-video overflow-hidden rounded-2xl bg-midnight shadow-xl shadow-midnight/20" data-video={video.id} data-title={video.title}>
+    <button type="button" class="group absolute inset-0 h-full w-full cursor-pointer">
+      <Image src={video.poster} alt="" widths={[480, 800, 1280]} sizes="(min-width: 768px) 48rem, 92vw" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
+      <span class="absolute inset-0 bg-midnight/15 transition group-hover:bg-midnight/5"></span>
+      <span class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-restoration-deep/90 shadow-lg transition group-hover:scale-105 group-hover:bg-restoration-deep md:h-20 md:w-20">
+        <svg viewBox="0 0 24 24" class="ml-1 h-7 w-7 fill-white md:h-9 md:w-9" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+      </span>
+      <span class="sr-only">Play the video: {video.title}</span>
+    </button>
+  </div>
+  <figcaption class="mt-4">
+    <span class="block font-display text-2xl text-midnight">{video.title}</span>
+    <span class="mt-1 block text-ink-soft">{video.source}</span>
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
+      frame.title = box.dataset.title ?? 'Video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      frame.className = 'absolute inset-0 h-full w-full';
+      box.replaceChildren(frame);
+    });
+  });
+</script>

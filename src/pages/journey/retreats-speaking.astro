@@ -4,6 +4,8 @@ import RetreatList from '../../components/RetreatList.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import { contact } from '../../config/site';
 import OfferCard from '../../components/OfferCard.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
+import { videos } from '../../data/videos';
 import noLove from '../../assets/posters/retreat-no-love.jpg';
 import forgiveness from '../../assets/posters/retreat-forgiveness.jpg';
 
@@ -81,6 +83,15 @@ const talks = [
       </ul>
     </div>
   </section>
+
+  {videos.length > 0 && (
+    <section class="mt-20" aria-labelledby="watch">
+      <h2 id="watch" class="text-4xl text-midnight">Watch and listen</h2>
+      <div class="mt-10 max-w-3xl space-y-14">
+        {videos.map((v) => <VideoEmbed video={v} />)}
+      </div>
+    </section>
+  )}
 
   <Placeholder class="mt-12" label="To confirm with Iva">Which retreat formats she offers now, and any talk topics to add.</Placeholder>
 
