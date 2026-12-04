@@ -34,6 +34,15 @@ const talks = [
     <div class="mt-8"><RetreatList /></div>
   </section>
 
+  {videos.length > 0 && (
+    <section class="mt-20" aria-labelledby="watch">
+      <h2 id="watch" class="text-4xl text-midnight">Watch and listen</h2>
+      <div class="mt-10 max-w-3xl space-y-14">
+        {videos.map((v) => <VideoEmbed video={v} />)}
+      </div>
+    </section>
+  )}
+
   <section class="mt-20" aria-labelledby="offer">
     <h2 id="offer" class="text-4xl text-midnight">Retreats I offer</h2>
     <p class="mt-4 max-w-2xl text-lg text-ink-soft">Two day retreats on healing past wounds. They form a two-part series, and each also works on its own.</p>
@@ -83,15 +92,6 @@ const talks = [
       </ul>
     </div>
   </section>
-
-  {videos.length > 0 && (
-    <section class="mt-20" aria-labelledby="watch">
-      <h2 id="watch" class="text-4xl text-midnight">Watch and listen</h2>
-      <div class="mt-10 max-w-3xl space-y-14">
-        {videos.map((v) => <VideoEmbed video={v} />)}
-      </div>
-    </section>
-  )}
 
   <Placeholder class="mt-12" label="To confirm with Iva">Which retreat formats she offers now, and any talk topics to add.</Placeholder>
 
