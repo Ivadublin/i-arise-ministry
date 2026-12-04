@@ -92,7 +92,7 @@ async function buy(request: Request, env: Env, url: URL): Promise<Response> {
     allow_promotion_codes: 'true',
     'metadata[item]': id,
     'payment_intent_data[description]': item.name,
-    'custom_text[submit][message]': 'For personal and family use only. Please don’t share it with others. No reproduction allowed. By paying, you agree that your download is available straight away, and that you lose your right to cancel once the download starts. Straight after paying, you will be taken to your download page.',
+    'custom_text[submit][message]': 'For personal and family use only. Please don’t share it with others. No reproduction allowed. Straight after paying, you will be taken to your download page.',
     success_url: `${url.origin}/colouring-books/download/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${url.origin}/books/#colouring-${item.books[0]}`,
   });
