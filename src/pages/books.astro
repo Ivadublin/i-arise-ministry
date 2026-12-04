@@ -6,7 +6,8 @@ import KeyMotif from '../components/KeyMotif.astro';
 import Placeholder from '../components/Placeholder.astro';
 import { articles } from '../data/articles';
 
-// Research articles, listed under Research above the books
+// Research articles, listed under Research above the books, each marked with the
+// floral heart ❦ that ends every article (Iva preferred it to St John's cross)
 const research = articles.filter((a) => a.research);
 
 const all = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
@@ -35,7 +36,7 @@ const groups = [
             {research.map((a) => (
               <li>
                 <a href={`/articles/${a.slug}/`} class="group flex items-start gap-4 py-5 no-underline">
-                  <svg viewBox="0 0 60 60" class="mt-1 h-6 w-6 shrink-0 text-gold-deep" aria-hidden="true"><path d="M27 8 H33 V22 H46 V28 H33 V54 H27 V28 H14 V22 H27Z" fill="currentColor" /></svg>
+                  <span class="w-7 shrink-0 text-center font-display text-3xl leading-[2.75rem] text-gold-deep" aria-hidden="true">❦</span>
                   <span>
                     <span class="block font-display text-2xl leading-snug text-midnight group-hover:underline">{a.title}{a.subtitle && <>. <span class="italic">{a.subtitle}</span></>}</span>
                     <span class="mt-1 block text-ink-soft">{a.published.replace(/^First published in /, '').replace(/\.$/, '')} · <span class="text-restoration-deep">Read the article →</span></span>
