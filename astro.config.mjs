@@ -8,6 +8,6 @@ export default defineConfig({
   site: site.url,
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/colouring-books/') })],
   vite: { plugins: [tailwindcss()] },
 });

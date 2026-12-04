@@ -10,8 +10,10 @@ interface Props {
   description?: string;
   /** Use "dark" when the page opens with a dark hero, so the header sits on it. */
   headerTone?: 'light' | 'dark';
+  /** Keep this page out of search engines (e.g. the private download page). */
+  noindex?: boolean;
 }
-const { title, description = site.description, headerTone = 'light' } = Astro.props;
+const { title, description = site.description, headerTone = 'light', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Healing, prayer and restoration`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
@@ -23,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {!site.allowIndexing && <meta name="robots" content="noindex, nofollow" />}
+    {(!site.allowIndexing || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#202b44" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

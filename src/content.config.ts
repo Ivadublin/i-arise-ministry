@@ -43,6 +43,12 @@ const books = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().default(100),
     verified: z.boolean().default(false), // set true once Iva has confirmed details
+    // The colouring book that goes with this book, sold as a PDF through the site (see src/worker.ts).
+    colouring: z.object({
+      id: z.enum(['veronica', 'celebrations']),
+      cover: image(),
+      coverAlt: z.string(),
+    }).optional(),
   }),
 });
 

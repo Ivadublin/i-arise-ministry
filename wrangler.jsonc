@@ -6,8 +6,18 @@
   "build": {
     "command": "npm run build"
   },
+  // The small server part that sells the colouring books (src/worker.ts).
+  // It only runs for addresses starting /api/; every other page comes straight from ./dist.
+  "main": "src/worker.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Private storage for the colouring book PDFs and the download counts.
+  // The Stripe key is a secret added in Cloudflare (STRIPE_SECRET_KEY), never written here.
+  "kv_namespaces": [
+    { "binding": "SHOP", "id": "55e431d8966a45509e576d4076cf668b" }
+  ]
 }

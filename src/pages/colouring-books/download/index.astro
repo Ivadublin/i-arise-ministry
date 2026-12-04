@@ -1,0 +1,109 @@
+---
+/**
+ * Where buyers land after paying for a colouring book on Stripe.
+ * The page asks /api/order (src/worker.ts) whether the order is paid and shows a
+ * download button for each book in it. Private: kept out of search engines and the sitemap.
+ */
+import PageLayout from '../../../layouts/PageLayout.astro';
+import { contact } from '../../../config/site';
+const email = contact.email;
+---
+<PageLayout title="Your colouring book" eyebrow="Colouring books" noindex>
+  <div class="measure text-lg text-ink-soft" id="shop" data-email={email}>
+    <p data-state="loading">Finding your order…</p>
+
+    <div data-state="ok" hidden>
+      <p class="text-2xl font-display text-midnight">Thank you for your order!</p>
+      <p class="mt-4">Your colouring book is ready to download. You can download each book 3 times, until <strong data-expires></strong>. Save this page as a bookmark in case you need it again.</p>
+      <ul class="mt-8 space-y-4" data-books></ul>
+      <p class="mt-8 rounded-2xl bg-parchment p-5 text-base">These colouring books are for personal and family use. You are welcome to print as many pages as you like for your own family. Please don’t share or sell the file.</p>
+      <p class="mt-6 text-base">If anything doesn’t work, email me at <a href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+
+    <div data-state="unpaid" hidden>
+      <p>Your payment hasn’t come through yet. If you have just paid, please wait a moment and refresh this page.</p>
+      <p class="mt-4">If it still doesn’t work, email me at <a href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+
+    <div data-state="expired" hidden>
+      <p>This download link has expired. Each order can be downloaded for 7 days.</p>
+      <p class="mt-4">If you still need your colouring book, email me at <a href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+
+    <div data-state="notfound" hidden>
+      <p>I couldn’t find this order. Please check that you have the whole link.</p>
+      <p class="mt-4">If you have paid and it still doesn’t work, email me at <a href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+
+    <div data-state="soon" hidden>
+      <p>The colouring books will be available to buy very soon. Thank you for your patience!</p>
+      <p class="mt-4"><a href="/books/">Back to the books</a></p>
+    </div>
+
+    <div data-state="error" hidden>
+      <p>Something went wrong on the website. Please refresh this page in a minute.</p>
+      <p class="mt-4">If it still doesn’t work, email me at <a href={`mailto:${email}`}>{email}</a>.</p>
+    </div>
+  </div>
+</PageLayout>
+
+<script>
+  const root = document.getElementById('shop')!;
+  const email = root.dataset.email!;
+  const params = new URLSearchParams(location.search);
+  const sessionId = params.get('session_id') ?? '';
+
+  function show(state: string) {
+    root.querySelectorAll<HTMLElement>('[data-state]').forEach((el) => (el.hidden = el.dataset.state !== state));
+  }
+
+  type Book = { id: string; title: string; left: number };
+
+  function render(data: { status: string; expires?: string; books?: Book[] }) {
+    if (data.status !== 'ok') return show(data.status in { unpaid: 1, expired: 1, notfound: 1 } ? data.status : 'error');
+    const date = new Date(data.expires!);
+    root.querySelector('[data-expires]')!.textContent = date.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' });
+    const list = root.querySelector('[data-books]')!;
+    list.replaceChildren(
+      ...data.books!.map((b) => {
+        const li = document.createElement('li');
+        li.className = 'flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-midnight/15 p-5';
+        const text = document.createElement('div');
+        const title = document.createElement('p');
+        title.className = 'font-display text-xl text-midnight';
+        title.textContent = b.title;
+        const left = document.createElement('p');
+        left.className = 'text-sm';
+        left.textContent = b.left === 0
+          ? `You have used all 3 downloads. If you need it again, email me at ${email}.`
+          : `${b.left} download${b.left === 1 ? '' : 's'} left`;
+        text.append(title, left);
+        li.append(text);
+        if (b.left > 0) {
+          const a = document.createElement('a');
+          a.className = 'btn btn-primary';
+          a.href = `/api/download?session_id=${encodeURIComponent(sessionId)}&book=${b.id}`;
+          a.textContent = 'Download PDF';
+          // after a download starts, refresh the number of downloads left
+          a.addEventListener('click', () => setTimeout(load, 2500));
+          li.append(a);
+        }
+        return li;
+      }),
+    );
+    show('ok');
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(`/api/order?session_id=${encodeURIComponent(sessionId)}`, { cache: 'no-store' });
+      render(await res.json());
+    } catch {
+      show('error');
+    }
+  }
+
+  if (params.get('soon')) show('soon');
+  else if (!sessionId) show('notfound');
+  else load();
+</script>

@@ -2,10 +2,10 @@
 /** Simple inner-page layout: title band, then content. */
 import BaseLayout from './BaseLayout.astro';
 import KeyMotif from '../components/KeyMotif.astro';
-interface Props { title: string; eyebrow?: string; intro?: string; description?: string; }
-const { title, eyebrow, intro, description } = Astro.props;
+interface Props { title: string; eyebrow?: string; intro?: string; description?: string; noindex?: boolean; }
+const { title, eyebrow, intro, description, noindex } = Astro.props;
 ---
-<BaseLayout title={title} description={description ?? intro}>
+<BaseLayout title={title} description={description ?? intro} noindex={noindex}>
   <section class="border-b border-midnight/10 bg-parchment">
     <div class="container-page py-16 md:py-24">
       <KeyMotif class="text-gold-deep" size={72} />
