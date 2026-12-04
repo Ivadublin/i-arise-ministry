@@ -23,14 +23,14 @@ export const videos: Video[] = [
   {
     id: '2faupc5YiHc',
     title: 'The Seventh Station: Hope for the Lost',
-    source: 'Moments of Hope series, Centre for Applied Carmelite Spirituality (CACS), Oxford',
+    source: 'Moments of Hope series (unpacking the fruits from the 2025 Jubilee of Hope), Centre for Applied Carmelite Spirituality (CACS), Oxford',
     poster: station7,
     views: 'Almost 50,000 views on YouTube',
   },
   {
     id: 'qm5S34EF3sQ',
-    title: 'The Eleventh Station: Hope Vindicated When Love Conquers',
-    source: 'Moments of Hope series, Centre for Applied Carmelite Spirituality (CACS), Oxford',
+    title: 'The Eleventh Station: Hope Vindicated When Love Conquer',
+    source: 'Moments of Hope series (unpacking the fruits from the 2025 Jubilee of Hope), Centre for Applied Carmelite Spirituality (CACS), Oxford',
     poster: station11,
     views: 'Over 1,200 views on YouTube',
   },
