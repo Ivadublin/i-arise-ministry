@@ -5,6 +5,7 @@
  * Longer research articles live in src/data/research/ and are added to the list below.
  */
 import { hopeForTheHopelessPlaces } from './research/hope-for-the-hopeless-places';
+import { contemplationGreatestWork } from './research/contemplation-the-greatest-work-of-all';
 
 export type Block =
   | { p: string }
@@ -130,4 +131,5 @@ export const articles: Article[] = [
     ],
   },
   hopeForTheHopelessPlaces,
+  contemplationGreatestWork,
 ];
