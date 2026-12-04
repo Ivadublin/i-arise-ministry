@@ -16,7 +16,9 @@ export type Block =
 
 export type Article = {
   slug: string;
-  theme: 'narnia' | 'austen' | 'friendship' | 'carmel'; // carmel: night sky with St John of the Cross's golden cross
+  theme: 'narnia' | 'austen' | 'friendship' | 'carmel' | 'silence';
+  // carmel: night sky with St John of the Cross's golden cross
+  // silence: a quiet summer night, deep sage, fireflies drifting down, the floral heart ❦
   /** Research articles are also listed under Research on the Books page. */
   research?: boolean;
   /** Name in the byline and copyright line. Default: Iva Beranek. */

@@ -5,6 +5,7 @@
  *  austen     – a Regency rose garden, a cameo frame, drifting petals
  *  friendship – winter on one side, roses on the other, meeting in the middle
  *  carmel     – research: the night sky of the homepage's Dark night, St John of the Cross's glowing gold cross
+ *  silence    – a still summer night in deep sage, fireflies drifting down over a meadow, the floral heart ❦
  * Nothing here draws Narnia's own imagery (no lion, lamppost or wardrobe).
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -22,8 +23,14 @@ const { article: a } = Astro.props;
 const words = a.blocks.reduce((n, b) => n + ('p' in b ? b.p.split(/\s+/).length : 'quote' in b ? b.quote.join(' ').split(/\s+/).length : 0), 0);
 const author = a.author ?? 'Iva Beranek';
 const carmel = a.theme === 'carmel';
+const silence = a.theme === 'silence';
+// a meadow of tall grass for the silence hero (fixed numbers so it renders the same every time)
+const grass = Array.from({ length: 90 }, (_, i) => {
+  const x = (i * 13.37) % 1200, h = 38 + ((i * 29) % 52), lean = ((i * 7) % 11) - 5;
+  return `M${x - 3} 160 Q${x + lean * 0.4} ${160 - h * 0.55} ${x + lean} ${160 - h} Q${x + lean * 0.3 + 1} ${160 - h * 0.5} ${x + 3} 160Z`;
+}).join(' ');
 const minutes = Math.max(1, Math.round(words / 220));
-const center = a.theme === 'narnia' ? 'snow' : a.theme === 'austen' ? 'rose' : carmel ? 'cross' : 'both';
+const center = a.theme === 'narnia' ? 'snow' : a.theme === 'austen' ? 'rose' : carmel ? 'cross' : silence ? 'heart' : 'both';
 const others = articles.filter((x) => x.slug !== a.slug);
 const firstP = a.blocks.findIndex((b) => 'p' in b);
 ---
@@ -31,11 +38,11 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
   <article class:list={['article', `theme-${a.theme}`]}>
     <!-- ============ HERO ============ -->
     <header class="hero relative overflow-hidden text-center">
-      {!carmel && <Drift mode={a.theme === 'narnia' ? 'snow' : a.theme === 'austen' ? 'petals' : 'both'} />}
+      {!carmel && <Drift mode={silence ? 'fireflies' : a.theme === 'narnia' ? 'snow' : a.theme === 'austen' ? 'petals' : 'both'} count={silence ? 30 : undefined} />}
       {a.theme !== 'austen' && (
         <svg class="stars pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
           {Array.from({ length: 34 }).map((_, i) => (
-            <circle cx={`${(i * 29 + 7) % 100}%`} cy={`${carmel ? 2 + ((i * 41) % 20) : (i * 41) % 55}%`} r={i % 6 === 0 ? 1.7 : 1} fill="#f8f1e8" class="anim-twinkle" style={`animation-delay:${(i % 7) * 0.45}s`} />
+            <circle cx={`${(i * 29 + 7) % 100}%`} cy={`${carmel || silence ? 2 + ((i * 41) % 20) : (i * 41) % 55}%`} r={i % 6 === 0 ? 1.7 : 1} fill="#f8f1e8" class="anim-twinkle" style={`animation-delay:${(i % 7) * 0.45}s`} />
           ))}
         </svg>
       )}
@@ -44,7 +51,13 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
           <path d="M0 120 C 240 70 420 110 640 92 S 980 70 1200 105 V160 H0Z" fill="#1a2236" />
         </svg>
       )}
-      {a.theme !== 'austen' && !carmel && (
+      {silence && (
+        <svg class="pointer-events-none absolute inset-x-0 bottom-0 w-full" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 128 C 260 104 460 132 700 118 S 1020 104 1200 124 V160 H0Z" fill="#132a2b" />
+          <path d={grass} fill="#0f2223" />
+        </svg>
+      )}
+      {a.theme !== 'austen' && !carmel && !silence && (
         <svg class="hills pointer-events-none absolute inset-x-0 bottom-0 w-full" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 110 C 180 60 320 90 480 75 S 820 40 1000 80 S 1150 70 1200 60 V160 H0Z" fill="#dfe7f0" opacity=".55" />
           {[80, 140, 190, 980, 1040, 1110].map((x, i) => (
@@ -61,7 +74,7 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
             </div>
           )}
           <p class="eyebrow hero-kicker">{a.kicker}</p>
-          <h1 class:list={['hero-title mt-3 font-display leading-[1.05]', carmel ? 'text-4xl md:text-6xl' : 'text-5xl md:text-7xl']}>{a.title}</h1>
+          <h1 class:list={['hero-title mt-3 font-display leading-[1.05]', carmel || silence ? 'text-4xl md:text-6xl' : 'text-5xl md:text-7xl']}>{a.title}</h1>
           {a.subtitle && <p class="hero-sub mt-4 font-display text-xl italic md:text-2xl">{a.subtitle}</p>}
           <Flourish center={center} class="mt-6" tone="hero-ink" />
           <p class="hero-meta mt-4 text-sm tracking-[0.15em] uppercase">By {author} · {minutes} minute read</p>
@@ -84,7 +97,7 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
               <h3 class="article-h3" set:html={b.h3} />
             ) : 'quote' in b ? (
               <figure class="letter my-10">
-                <Motif kind={a.theme === 'austen' ? 'rose' : carmel ? 'cross' : 'star'} size={22} class="letter-mark" />
+                <Motif kind={a.theme === 'austen' ? 'rose' : carmel ? 'cross' : silence ? 'heart' : 'star'} size={22} class="letter-mark" />
                 {b.quote.map((q) => <p set:html={q} />)}
                 {b.by && <figcaption>{b.by}</figcaption>}
               </figure>
@@ -133,6 +146,7 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
   .theme-narnia .hero { background: radial-gradient(ellipse at 50% 120%, #4a6795 0%, #22345c 45%, #121a30 100%); color: #f8f1e8; }
   .theme-austen .hero { background: radial-gradient(ellipse at 50% 30%, #fbf1e6 0%, #f3dcd0 55%, #e8c2b6 100%); color: #3a2228; }
   .theme-friendship .hero { background: linear-gradient(100deg, #18243f 0%, #2f4774 38%, #b98a86 62%, #f3dcd0 100%); color: #f8f1e8; }
+  .theme-silence .hero { background: radial-gradient(ellipse at 50% 115%, #426668 0%, #1f3b3d 42%, #0c1a1c 100%); color: #f8f1e8; }
   .theme-carmel .hero { background: radial-gradient(ellipse at 50% 115%, #2c4681 0%, #16213d 45%, #0b1020 100%); color: #f8f1e8; }
   .cross-halo { width: 9rem; height: 9rem; display: grid; place-items: center; border-radius: 9999px; background: radial-gradient(circle, rgb(236 208 154 / .45), rgb(217 173 101 / .12) 50%, transparent 70%); }
   .cross-halo svg { filter: drop-shadow(0 0 14px rgb(243 215 156 / .9)); }
@@ -179,6 +193,7 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
     color: var(--color-restoration-deep); text-shadow: 2px 2px 0 rgb(217 173 101 / .45);
   }
   .theme-narnia .prose-article :global(.dropcap::first-letter), .theme-carmel .prose-article :global(.dropcap::first-letter) { color: var(--color-contemplative); }
+  .theme-silence .prose-article :global(.dropcap::first-letter) { color: var(--color-sage); }
   .prose-article :global(.article-h2) { font-family: var(--font-display); font-size: 1.85rem; line-height: 1.2; color: var(--color-midnight); margin-top: 2.6rem; }
   .prose-article :global(.article-h3) { font-family: var(--font-display); font-style: italic; font-size: 1.4rem; line-height: 1.3; color: var(--color-contemplative); margin-top: 2rem; }
 
@@ -187,6 +202,7 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
   .letter :global(p:first-of-type) { margin-top: 0 !important; }
   .letter figcaption { margin-top: .9rem; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--color-ink-soft); }
   .letter :global(.letter-mark) { position: absolute; top: -11px; left: -12px; color: var(--color-gold-deep); }
+  .theme-silence .letter { background: rgb(66 102 104 / .08); border-left-color: var(--color-gold); }
   .theme-carmel .letter { background: rgb(44 70 129 / .07); border-left-color: var(--color-gold); }
   .theme-narnia .letter { background: rgb(44 70 129 / .07); border-left-color: var(--color-contemplative); }
 
@@ -197,6 +213,7 @@ const firstP = a.blocks.findIndex((b) => 'p' in b);
   /* ---------- Keep reading cards ---------- */
   .mini-narnia { background: linear-gradient(160deg, #22345c, #121a30); color: #f8f1e8; }
   .mini-austen { background: linear-gradient(160deg, #fbf1e6, #ecc9bd); color: #4a1f2a; }
+  .mini-silence { background: radial-gradient(ellipse at 50% 120%, #426668, #1f3b3d 55%, #0c1a1c); color: #f8f1e8; }
   .mini-carmel { background: radial-gradient(ellipse at 50% 120%, #2c4681, #16213d 55%, #0b1020); color: #f8f1e8; }
   .mini-friendship { background: linear-gradient(110deg, #22345c, #9d7576 60%, #f0d6cb); color: #f8f1e8; }
 </style>
