@@ -1,16 +1,25 @@
 /**
  * Iva's published articles, in her own words.
  * Paragraph strings may contain <em>, <sup> and <a>. Types:
- *   p: paragraph · quote: block quotation · break: ornamental pause
+ *   p: paragraph · quote: block quotation · break: ornamental pause · h / h3: headings
+ * Longer research articles live in src/data/research/ and are added to the list below.
  */
+import { hopeForTheHopelessPlaces } from './research/hope-for-the-hopeless-places';
+
 export type Block =
   | { p: string }
   | { quote: string[]; by?: string }
-  | { break: true };
+  | { break: true }
+  | { h: string }    // section heading
+  | { h3: string };  // sub-heading
 
 export type Article = {
   slug: string;
-  theme: 'narnia' | 'austen' | 'friendship';
+  theme: 'narnia' | 'austen' | 'friendship' | 'carmel'; // carmel: night sky with St John of the Cross's golden cross
+  /** Research articles are also listed under Research on the Books page. */
+  research?: boolean;
+  /** Name in the byline and copyright line. Default: Iva Beranek. */
+  author?: string;
   title: string;
   subtitle?: string;
   kicker: string;
@@ -120,4 +129,5 @@ export const articles: Article[] = [
       'Chesterton, G. K., Preface to Austen, J., <em>Love and Friendship</em> (London: Renard Press, 1922, 2023) 14.',
     ],
   },
+  hopeForTheHopelessPlaces,
 ];

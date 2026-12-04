@@ -4,6 +4,10 @@ import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
 import KeyMotif from '../components/KeyMotif.astro';
 import Placeholder from '../components/Placeholder.astro';
+import { articles } from '../data/articles';
+
+// Research articles, listed under Research above the books
+const research = articles.filter((a) => a.research);
 
 const all = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
 const groups = [
@@ -26,6 +30,21 @@ const groups = [
       <section class="mb-24" aria-labelledby={`g-${g.kind}`}>
         <h2 id={`g-${g.kind}`} class="text-4xl text-midnight">{g.title}</h2>
         {g.intro && <p class="mt-2 text-lg text-ink-soft">{g.intro}</p>}
+        {g.kind === 'academic' && research.length > 0 && (
+          <ul class="mt-8 max-w-3xl divide-y divide-midnight/15 border-y border-midnight/15">
+            {research.map((a) => (
+              <li>
+                <a href={`/articles/${a.slug}/`} class="group flex items-start gap-4 py-5 no-underline">
+                  <svg viewBox="0 0 60 60" class="mt-1 h-6 w-6 shrink-0 text-gold-deep" aria-hidden="true"><path d="M27 8 H33 V22 H46 V28 H33 V54 H27 V28 H14 V22 H27Z" fill="currentColor" /></svg>
+                  <span>
+                    <span class="block font-display text-2xl leading-snug text-midnight group-hover:underline">{a.title}{a.subtitle && <>. <span class="italic">{a.subtitle}</span></>}</span>
+                    <span class="mt-1 block text-ink-soft">{a.published.replace(/^First published in /, '').replace(/\.$/, '')} · <span class="text-restoration-deep">Read the article →</span></span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <ul class="mt-10 grid gap-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map(({ data }) => (
             <li>
