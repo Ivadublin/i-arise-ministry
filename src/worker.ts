@@ -18,6 +18,8 @@
  * Orders are kept in the same KV storage as order:<Stripe session id>, with only the book
  * and the download times: no names, emails or card details (Stripe keeps those).
  * After a paid order, Stripe is asked to email the buyer a receipt (see sendReceipt).
+ * Each press of a Buy button is counted per day and per book, as presses:<YYYY-MM-DD>
+ * (for example {"veronica":2,"both":1}), with nothing about the person (see countPress).
  */
 
 /** The parts of Cloudflare's KV storage used here. */
@@ -78,6 +80,7 @@ async function buy(request: Request, env: Env, url: URL): Promise<Response> {
   const id = String(form.get('item') ?? '');
   const item = ITEMS[id];
   if (!item) return Response.redirect(`${url.origin}/books/`, 303);
+  await countPress(env, id);
 
   if (env.DEMO === '1') return Response.redirect(`${url.origin}/colouring-books/download/?session_id=demo_${id}`, 303);
   if (!env.STRIPE_SECRET_KEY) return Response.redirect(`${url.origin}/colouring-books/download/?soon=1`, 303);
@@ -99,6 +102,22 @@ async function buy(request: Request, env: Env, url: URL): Promise<Response> {
   const res = await stripe(env, 'POST', '/v1/checkout/sessions', p);
   if (!res.url) throw new Error('Stripe did not return a checkout page: ' + JSON.stringify(res.error ?? res));
   return Response.redirect(res.url, 303);
+}
+
+/**
+ * Counts a press of a Buy button, so Iva can see how many people started to buy
+ * compared with how many paid. Only the day and the book are kept. A counting
+ * problem never stops the sale.
+ */
+async function countPress(env: Env, id: string): Promise<void> {
+  try {
+    const key = `presses:${new Date().toISOString().slice(0, 10)}`;
+    const counts = (await env.SHOP.get<Record<string, number>>(key, 'json')) ?? {};
+    counts[id] = (counts[id] ?? 0) + 1;
+    await env.SHOP.put(key, JSON.stringify(counts));
+  } catch (err) {
+    console.error('Press not counted:', err);
+  }
 }
 
 /** Finds the order for a Stripe session, creating our record the first time a paid order is seen. */
