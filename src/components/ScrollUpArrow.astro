@@ -75,11 +75,16 @@
         if (now - lastUpAt > 250) upMoves += 1;   // a new flick or wheel turn upwards
         lastUpAt = now;
         upSince -= dy;
-        // clearly heading back up: two or three upward scrolls, covering a good part of the screen
-        if (upMoves >= 2 && upSince > window.innerHeight * 0.6) show();
+        // clearly heading back up: two or three upward scrolls covering a good part of the screen,
+        // or one long sweep upwards (on a phone a single flick can glide up more than a screen)
+        if ((upMoves >= 2 && upSince > window.innerHeight * 0.6) || upSince > window.innerHeight * 1.2) show();
         else if (arrow.classList.contains('is-shown')) show();             // keep it while they carry on up
       }
     }, { passive: true });
+
+    // On a phone, the page keeps gliding between quick swipes, so there is no pause to tell them apart.
+    // A finger touching the screen starts a new swipe, so count it as a new upward scroll.
+    window.addEventListener('touchstart', () => { lastUpAt = 0; }, { passive: true });
 
     arrow.addEventListener('mouseleave', () => {
       if (arrow.classList.contains('is-shown')) show();
