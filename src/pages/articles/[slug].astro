@@ -34,7 +34,7 @@ const center = a.theme === 'narnia' ? 'snow' : a.theme === 'austen' ? 'rose' : c
 const others = articles.filter((x) => x.slug !== a.slug);
 const firstP = a.blocks.findIndex((b) => 'p' in b);
 ---
-<BaseLayout title={a.title} description={a.teaser} headerTone={a.theme === 'austen' ? 'light' : 'dark'}>
+<BaseLayout title={a.title} description={a.teaser} headerTone={a.theme === 'austen' ? 'light' : 'dark'} shareImage={a.shareImage}>
   <article class:list={['article', `theme-${a.theme}`]}>
     <!-- ============ HERO ============ -->
     <header class="hero relative overflow-hidden text-center">

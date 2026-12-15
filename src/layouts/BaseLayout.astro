@@ -12,8 +12,11 @@ interface Props {
   headerTone?: 'light' | 'dark';
   /** Keep this page out of search engines (e.g. the private download page). */
   noindex?: boolean;
+  /** Own preview picture for shared links (1200 x 630). Default: the door picture. */
+  shareImage?: { src: string; alt: string };
 }
-const { title, description = site.description, headerTone = 'light', noindex = false } = Astro.props;
+const defaultShare = { src: '/og-image.jpg', alt: 'An illustrated door glowing under a night sky, with the words: Underneath all pain, joy is hidden.' };
+const { title, description = site.description, headerTone = 'light', noindex = false, shareImage = defaultShare } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Healing, prayer and restoration`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
@@ -39,10 +42,10 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:locale" content="en_IE" />
     <!-- Preview picture shown when a link to the site is shared (LinkedIn, Facebook, WhatsApp...).
          Iva's door with the homepage words, 1200 x 630. -->
-    <meta property="og:image" content={new URL('/og-image.jpg', site.url).href} />
+    <meta property="og:image" content={new URL(shareImage.src, site.url).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="An illustrated door glowing under a night sky, with the words: Underneath all pain, joy is hidden." />
+    <meta property="og:image:alt" content={shareImage.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <!-- Cloudflare Web Analytics: counts visits without cookies or personal data (see the privacy page).

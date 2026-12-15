@@ -31,6 +31,8 @@ export type Article = {
   blocks: Block[];
   notes?: string[];
   notesTitle?: string;
+  /** Own preview picture for shared links (1200 x 630, in public/og/), with a short description of it. */
+  shareImage?: { src: string; alt: string };
 };
 
 export const articles: Article[] = [
@@ -93,6 +95,7 @@ export const articles: Article[] = [
   {
     slug: 'jane-austen-250-years',
     theme: 'austen',
+    shareImage: { src: '/og/jane-austen.jpg', alt: 'Jane Austen: 250 years since the birth of the literary giant. An oval cameo with a rose, by Dr Iva Beranek.' },
     kicker: 'Meeting place',
     title: 'Jane Austen',
     subtitle: '250 years since the birth of the literary giant',
