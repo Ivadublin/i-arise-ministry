@@ -95,7 +95,7 @@ export const articles: Article[] = [
   {
     slug: 'jane-austen-250-years',
     theme: 'austen',
-    shareImage: { src: '/og/jane-austen.jpg', alt: 'Jane Austen: 250 years since the birth of the literary giant. An oval cameo with a rose, by Dr Iva Beranek.' },
+    shareImage: { src: '/og/jane-austen.jpg', alt: 'Jane Austen: 250 years since the birth of the literary giant. An oval cameo with a rose, by Iva Beranek.' },
     kicker: 'Meeting place',
     title: 'Jane Austen',
     subtitle: '250 years since the birth of the literary giant',
