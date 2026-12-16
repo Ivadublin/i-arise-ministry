@@ -16,4 +16,4 @@ St Patrick is our patron saint, and his story is incredibly powerful. And yet, n
 
 I would like to invite you to join me for this Day Retreat in order to get to know St Patrick better, prepare for his feast day on 17th March, and allow Christ's love to touch you in a new way.
 
-Come for this afternoon of prayer, healing and renewal.
+Come and join us for this afternoon of prayer, healing and renewal.
