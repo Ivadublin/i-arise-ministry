@@ -4,7 +4,7 @@ title: "“Out of the silence, Alleluia will rise.” A Day Retreat"
 summary: "A Lenten afternoon of rest, reflection and inner healing: why we fast from singing Alleluia in Lent, and how that silence opens a door to the healing Christ brings."
 start: 2027-02-13T12:00:00Z
 end: 2027-02-13T17:30:00Z
-timeNote: "12 noon to 5.30pm. Lunch is not included: bring a packed lunch, or visit one of the coffee shops nearby. Early bird €40 until 18th January, students €33. After that, a “Bring a friend” ticket gives €10 off for the second person. A small booking fee is added."
+timeNote: "12 noon to 5.30pm. Lunch is not included: bring a packed lunch, or visit one of the coffee shops nearby. Early bird €40 until 18th January, students €33. After that, general admission is €47, and a “Bring a friend” ticket gives €10 off for the second person. A small booking fee is added."
 format: in-person
 location: "Lisieux Room, Clarendon Street Church, Dublin 2"
 status: open
