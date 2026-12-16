@@ -4,8 +4,6 @@ import RetreatList from '../../components/RetreatList.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import { contact } from '../../config/site';
 import OfferCard from '../../components/OfferCard.astro';
-import VideoEmbed from '../../components/VideoEmbed.astro';
-import { videos } from '../../data/videos';
 import noLove from '../../assets/posters/retreat-no-love.jpg';
 import forgiveness from '../../assets/posters/retreat-forgiveness.jpg';
 
@@ -34,14 +32,13 @@ const talks = [
     <div class="mt-8"><RetreatList /></div>
   </section>
 
-  {videos.length > 0 && (
-    <section class="mt-20" aria-labelledby="watch">
-      <h2 id="watch" class="text-4xl text-midnight">Watch and listen</h2>
-      <div class="mt-10 max-w-3xl space-y-14">
-        {videos.map((v) => <VideoEmbed video={v} />)}
-      </div>
-    </section>
-  )}
+  <section class="mt-20 flex flex-col items-start justify-between gap-6 rounded-3xl bg-parchment p-8 md:flex-row md:items-center md:p-12" aria-labelledby="watch">
+    <div>
+      <h2 id="watch" class="text-3xl text-midnight">Watch and listen</h2>
+      <p class="mt-2 max-w-xl text-lg text-ink-soft">The Moments of Hope series from the Carmelites in Oxford, a podcast about my books and a longer interview.</p>
+    </div>
+    <a href="/journey/podcasts-interviews/" class="btn btn-primary">Podcasts &amp; Interviews</a>
+  </section>
 
   <section class="mt-20" aria-labelledby="offer">
     <h2 id="offer" class="text-4xl text-midnight">Retreats I offer</h2>

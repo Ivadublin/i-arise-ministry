@@ -1,5 +1,5 @@
 /**
- * Videos and podcasts with Iva, shown under "Watch and listen" on the Retreats & Speaking page.
+ * Videos and podcasts with Iva, shown under "Watch" on the Podcasts & Interviews page.
  * Add new ones in the order Iva wants them. `id` is the YouTube video id (the part after
  * youtu.be/ or watch?v=). Save its preview picture as src/assets/videos/<id>.jpg
  * (https://i.ytimg.com/vi/<id>/maxresdefault.jpg) and import it here, so the page shows it

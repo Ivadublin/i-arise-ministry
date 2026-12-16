@@ -29,6 +29,7 @@ export const journeyNav: NavItem[] = [
   { label: 'Spiritual Direction', href: '/journey/spiritual-direction/' },
   { label: 'Retreats & Speaking', href: '/journey/retreats-speaking/' },
   { label: 'Courses', href: '/journey/courses/' },
+  { label: 'Podcasts & Interviews', href: '/journey/podcasts-interviews/' },
 ];
 
 export const mainNav: NavItem[] = [
