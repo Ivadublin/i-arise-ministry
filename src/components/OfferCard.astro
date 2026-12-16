@@ -6,12 +6,15 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { contact } from '../config/site';
+import Emblem3D from './Emblem3D.astro';
 interface Props {
   kind: string;
   title: string;
   subtitle?: string;
   format: string;
-  posters: { src: ImageMetadata; alt: string }[];
+  posters?: { src: ImageMetadata; alt: string }[];
+  /** Instead of posters: Iva's golden shamrock on deep green (St Patrick). */
+  emblem?: 'shamrock';
   topics?: string[];
   quote?: { text: string; by: string };
   note?: string;
@@ -19,9 +22,15 @@ interface Props {
   /** Line under the picture. Default suits posters; use another for a photo. */
   caption?: string;
 }
-const { kind, title, subtitle, format, posters, topics, quote, note, subject, caption = 'Poster from a past date. Tap to see it full size.' } = Astro.props;
+const { kind, title, subtitle, format, posters = [], emblem, topics, quote, note, subject, caption = 'Poster from a past date. Tap to see it full size.' } = Astro.props;
 ---
 <article class="grid gap-10 rounded-3xl bg-parchment p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:p-10">
+  {emblem ? (
+  <div class="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#143a2b] shadow-xl">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle,rgb(64_140_96/.6),transparent_70%)]" aria-hidden="true"></div>
+    <Emblem3D name={emblem} size="100%" shadow={false} />
+  </div>
+  ) : (
   <div class:list={['grid gap-4', posters.length > 1 && 'grid-cols-2']}>
     {posters.map((p) => (
       <figure>
@@ -32,6 +41,7 @@ const { kind, title, subtitle, format, posters, topics, quote, note, subject, ca
     ))}
     <p class:list={['text-sm text-ink-soft', posters.length > 1 && 'col-span-2']}>{caption}</p>
   </div>
+  )}
   <div class="flex flex-col">
     <p class="eyebrow text-restoration-deep">{kind}</p>
     <h3 class="mt-2 text-3xl leading-tight text-midnight md:text-4xl">{title}</h3>

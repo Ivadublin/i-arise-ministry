@@ -23,7 +23,7 @@ const retreats = defineCollection({
     status: z.enum(['open', 'few-places', 'full', 'waiting-list', 'closed']).default('open'),
     cost: z.string().optional(),
     registrationUrl: z.string().url().optional(),
-    banner: z.enum(['night']).optional(), // 'night': the title sits on the night sky from the homepage's Dark night chapter
+    banner: z.enum(['night', 'green']).optional(), // 'night': the title sits on the night sky from the homepage's Dark night chapter; 'green': deep green with Iva's golden 3D shamrock (St Patrick)
     image: image().optional(), // Iva's own photo (in src/assets/retreats/), shown whole beside the date and title; keep her signature
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
