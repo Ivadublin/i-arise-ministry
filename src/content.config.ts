@@ -9,7 +9,7 @@ import { z } from 'astro/zod';
  */
 const retreats = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/retreats' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     kind: z.enum(['retreat', 'event']).default('retreat'), // events show in their own section above retreats
     summary: z.string(),
@@ -24,6 +24,8 @@ const retreats = defineCollection({
     cost: z.string().optional(),
     registrationUrl: z.string().url().optional(),
     banner: z.enum(['night']).optional(), // 'night': the title sits on the night sky from the homepage's Dark night chapter
+    image: image().optional(), // Iva's own photo (in src/assets/retreats/), shown whole beside the date and title; keep her signature
+    imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
