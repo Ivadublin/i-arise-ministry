@@ -6,6 +6,12 @@ import { contact } from '../../config/site';
 import OfferCard from '../../components/OfferCard.astro';
 import noLove from '../../assets/posters/retreat-no-love.jpg';
 import forgiveness from '../../assets/posters/retreat-forgiveness.jpg';
+import alleluiaLily from '../../assets/retreats/alleluia-lily.jpg';
+
+// The Alleluia retreat joins "Retreats I offer" once its first date (13 February 2027) is over.
+// Checked when the site is built and again in the visitor's browser, so it appears on time without a rebuild.
+const alleluiaEnds = '2027-02-13T17:30:00Z';
+const alleluiaOver = new Date(alleluiaEnds) < new Date();
 
 const talks = [
   { title: 'Spirituality of Memory. Created in the Image of God: Identity and Healing of Memories', where: 'On the teaching of St John of the Cross. Church of Ireland Theological Institute (CITI), Spirituality programme, January 2026' },
@@ -67,6 +73,20 @@ const talks = [
         <p>Forgiveness is not easy for any of us, but as we embark on a journey with it, a new spring may emerge in our own life, and a story, much bigger and more meaningful, opens up.</p>
         <p>Join us, and give yourself a gift of inner healing.</p>
       </OfferCard>
+      <div data-show-after={alleluiaEnds} hidden={!alleluiaOver}>
+        <OfferCard
+          kind="A day retreat · Lent"
+          title="Out of the silence, Alleluia will rise"
+          format="An afternoon retreat"
+          posters={[{ src: alleluiaLily, alt: 'Close-up of a pink lily, with a drop of water on its stigma. Photograph by Iva Beranek.' }]}
+          caption="Photograph by Iva Beranek. Tap to see it full size."
+          quote={{ text: 'The dry desert will rejoice. The desert will be glad and blossom.', by: 'Isaiah 35:1' }}
+          subject="Retreat: Out of the silence, Alleluia will rise"
+        >
+          <p>Have you ever reflected on why we sing Alleluia at Mass, and why we fast from singing it in Lent? In this retreat I wish to share with you how nourishing and restorative not singing Alleluia can be. It opens up a door in our soul for a deeper healing that Christ brings.</p>
+          <p>Step away from busyness into an afternoon of rest, reflection and inner healing.</p>
+        </OfferCard>
+      </div>
     </div>
   </section>
 
@@ -97,3 +117,10 @@ const talks = [
     <a href={`mailto:${contact.email}?subject=Retreat%20or%20talk%20enquiry`} class="btn btn-primary">Email me</a>
   </section>
 </PageLayout>
+
+<script>
+  // Show retreats that join "Retreats I offer" once their first date is over.
+  document.querySelectorAll<HTMLElement>('[data-show-after]').forEach((el) => {
+    if (new Date(el.dataset.showAfter!).getTime() < Date.now()) el.hidden = false;
+  });
+</script>

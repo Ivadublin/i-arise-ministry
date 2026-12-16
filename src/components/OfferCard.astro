@@ -16,8 +16,10 @@ interface Props {
   quote?: { text: string; by: string };
   note?: string;
   subject: string;
+  /** Line under the picture. Default suits posters; use another for a photo. */
+  caption?: string;
 }
-const { kind, title, subtitle, format, posters, topics, quote, note, subject } = Astro.props;
+const { kind, title, subtitle, format, posters, topics, quote, note, subject, caption = 'Poster from a past date. Tap to see it full size.' } = Astro.props;
 ---
 <article class="grid gap-10 rounded-3xl bg-parchment p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:p-10">
   <div class:list={['grid gap-4', posters.length > 1 && 'grid-cols-2']}>
@@ -28,7 +30,7 @@ const { kind, title, subtitle, format, posters, topics, quote, note, subject } =
         </a>
       </figure>
     ))}
-    <p class:list={['text-sm text-ink-soft', posters.length > 1 && 'col-span-2']}>Poster from a past date. Tap to see it full size.</p>
+    <p class:list={['text-sm text-ink-soft', posters.length > 1 && 'col-span-2']}>{caption}</p>
   </div>
   <div class="flex flex-col">
     <p class="eyebrow text-restoration-deep">{kind}</p>
