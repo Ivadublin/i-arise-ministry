@@ -4,7 +4,7 @@ title: "Begin the year with God: Examen of the year & Choosing your word for 202
 summary: "An afternoon to look back on 2026 in thanksgiving with a Yearly Examen, and to look forward in hope by choosing a word for 2027. Come for one part, or for both."
 start: 2027-01-09T14:00:00Z
 end: 2027-01-09T17:00:00Z
-timeNote: "2.00–3.30pm Yearly Examen · 3.45–5.00pm Choosing your word for 2027. Yearly Examen €15, Choosing your word €13, both parts €24 (plus a small booking fee)."
+timeNote: "2.00–3.30pm Yearly Examen · 3.45–5.00pm Choosing your word for 2027. Each part €15; both parts €25 in advance (€30 on the day). A small booking fee is added when booking online."
 format: in-person
 location: "Lisieux Room, Clarendon Street Church, Dublin 2"
 status: open
